@@ -5512,7 +5512,7 @@ if(f==='cn'||f==='start'||f==='p'||f==='ptlf'||(f==='h'&&t.dataset.k==='name')||
   if(f==='e'&&t.dataset.k==='day'){const el=document.getElementById('e-day-'+t.dataset.e);if(el){(el.closest('.exrow')||el).scrollIntoView({block:'center'});el.focus({preventScroll:true})}}}});
 
 window.TRAVEL=true;delete PHASES.study;delete PHASES.post;loadLocal();try{travelStart()}catch(e){}render();initCloud();
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{try{r.update()}catch(e){}}).catch(()=>{});
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 </script>
 

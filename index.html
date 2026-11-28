@@ -1,6 +1,6 @@
 <!doctype html><html lang="it"><head><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Viaggio">
-<meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#1f6f5c"><meta name="robots" content="noindex,nofollow"><!-- v202611260945 -->
+<meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#1f6f5c"><meta name="robots" content="noindex,nofollow"><!-- v202611281601 -->
 <meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 .modet>summary{cursor:pointer;padding:2px 0}.modet[open]>summary{margin-bottom:6px}.relsec{margin:0 0 8px}.cdet.relsec>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:9px;background:var(--bg);transition:background .15s}.cdet.relsec>summary::-webkit-details-marker{display:none}.cdet.relsec>summary::before{content:'▸';color:var(--accent);font-size:12px;transition:transform .15s}.cdet.relsec[open]>summary::before{transform:rotate(90deg)}.cdet.relsec>summary b{color:var(--accent)}.cdet.relsec>summary .note{margin-left:auto;font-size:12px}.cdet.relsec>summary:hover{background:var(--card)}.cdet.relsec[open]>summary{border-bottom-left-radius:4px;border-bottom-right-radius:4px}.relsec>textarea{margin-top:6px}.reldg{margin:6px 0 6px}.reldg>summary{cursor:pointer}.reldg b{font-size:13px}.reldg>textarea{margin-top:6px}.reldg textarea,.moitem>textarea{width:100%;box-sizing:border-box}
 .uidlg{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:9999;padding:16px}.uidlg-b{background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:12px;padding:16px;max-width:420px;width:100%;box-sizing:border-box}.uidlg-b p{margin:0 0 12px;line-height:1.45}.uidlg-b input{width:100%;box-sizing:border-box;margin-bottom:12px}.uidlg-a{display:flex;justify-content:flex-end;gap:8px}
@@ -905,6 +905,9 @@ summary .sugbox h3,.sugbox>summary{cursor:pointer}.sugbox>summary h3{display:inl
 #view>details{scroll-margin-top:10px}
 :root.ui2 #view #cccashc .ccpp,:root.ui2 #view #cccashc .ccpp span,:root.ui2 #view #cccashc .ccpp div{color:var(--accent-fg)}:root.ui2 #view #cccashc .ccpp b{color:var(--accent-fg);font-size:15px}:root.ui2 #view #cccashc .ccppd.over b{color:#ffd2c7}:root.ui2 #view #cccashc .ccppd.under b{color:#c9f2de}
 :root.ui2 #view #cccashc .cccashb .ccmx b{font-size:13px}
+/* Corrispondente (2026-11-27) */
+.corrbox>summary{display:flex;align-items:center;gap:10px}.corrbox>summary h2{flex:1;margin:0}.corrsum{white-space:nowrap;text-align:right;line-height:1.15}.corrbox td small.cpp{display:block;font-size:12px;color:var(--muted);font-weight:400}.corrbox td{vertical-align:top;white-space:normal}.corrbox table{min-width:0!important;width:100%}.corrbox th{white-space:nowrap}.corrsum small{display:block;font-size:12px;font-weight:500;opacity:.8}
+.corrr{display:grid;grid-template-columns:1.3fr 1fr 1fr auto;gap:6px;margin-bottom:6px;align-items:center}.corrr select,.corrr input{width:100%;min-width:0}
 </style>
 
 <div class="toph">
@@ -927,7 +930,7 @@ summary .sugbox h3,.sugbox>summary{cursor:pointer}.sugbox>summary h3{display:inl
   <div class="tabs" role="tablist" id="tabs"></div>
 </div>
 <div id="syncbar" class="syncbar" hidden></div><main id="view"></main>
-<p class="appver" style="text-align:center;font-size:12px;color:var(--muted);margin:24px 0 12px">Versione da viaggio del 26/11/2026 09:45</p>
+<p class="appver" style="text-align:center;font-size:12px;color:var(--muted);margin:24px 0 12px">Versione da viaggio del 28/11/2026 16:01</p>
 
 <script>
 /* ---------- stato ---------- */
@@ -1047,7 +1050,7 @@ function loadScript(src){return libs[src]||(libs[src]=new Promise((ok,ko)=>{cons
 /* ---------- calcoli ---------- */
 const blank=v=>v===''||v==null||String(v).trim()==='';
 function hotelCalc(d){const h=d.hotel,r=rate(h.cur);if(!r)return{gr:0,pasti:0,ph:0,tot:0,eur:0};
- const tp=h.tipo||'Gruppo';const base=tp.startsWith('Gruppo')?num(h.imp):num(h.imp)*(tp==='Pax+TLF'&&tlfOn()?Math.max(0,P()-1):P());
+ const tp=h.tipo||'Gruppo';const base=tp.startsWith('Gruppo')?num(h.imp):num(h.imp)*((tp==='Pax+TLF'&&tlfOn())||tp==='Pax+TLF!'?Math.max(0,P()-1):P());
  const ms=h.ms||{},stima=((h.c||ms.c?0:num(S.meals.c))+(h.p||ms.p?0:num(S.meals.p))+(h.d||ms.d?0:num(S.meals.d)))*r*P();
  const ph=['c','p','d'].reduce((a,k)=>{if(h[k]!=='hp')return a;const m=(h.mp||{})[k]||{};return a+num(m.imp)*(m.tlf&&tlfOn()?Math.max(0,P()-1):P())},0);
  const pasti=stima+ph;return{gr:base,pasti,ph,tot:base+pasti,eur:(base+pasti)/r}}
@@ -1055,7 +1058,7 @@ const excFac=e=>!!e&&(e.fac!==undefined?!!e.fac:/\(facoltativ[oa]\)/i.test(e.pro
 function excCalc(e){if(e&&(e.skip||excFac(e)))return{gr:0,pax:0,eur:0,paxeur:0};return excCalcRaw(e)}
 function facTot(){let eur=0,n=0;const by=[0,0,0,0,0];S.exc.filter(excFac).forEach(e=>{const c=excCalcRaw(e);n++;eur+=c.eur;by[e.cur]+=c.gr});return {eur,n,by}}
 function excCalcRaw(e){const r=rate(e.cur);if(!r)return{gr:0,pax:0,eur:0,paxeur:0};
- const persone=e.tlf&&tlfOn()?Math.max(0,P()-1):P();const gr=e.tipo==='pax'?num(e.imp)*persone:num(e.imp);
+ const persone=e.tlf==='f'||(e.tlf&&tlfOn())?Math.max(0,P()-1):P();const gr=e.tipo==='pax'?num(e.imp)*persone:num(e.imp);
  return{gr,pax:gr/P(),eur:gr/r,paxeur:gr/P()/r}}
 // categorie del viaggio, le stesse per Escursioni e Cassa Comune
 const CC_CATS=['Pasto','Hotel','Trasporti','Mance','Corrispondente','Escursioni'];
@@ -1068,8 +1071,9 @@ const brkList=()=>[['Hotel','hotel'],['Pasti non inclusi','pasti'],...exUsedCats
 function totals(){
  const rows=S.days.map(()=>({c:[0,0,0,0,0],eur:0}));
  const sum={hotel:[0,0,0,0,0],pasti:[0,0,0,0,0]},sumE={hotel:0,pasti:0};exUsedCats().forEach(c=>{sum['c:'+c]=[0,0,0,0,0];sumE['c:'+c]=0});
- S.days.forEach((d,i)=>{const h=d.hotel,c=hotelCalc(d);if(c.tot){const r=rate(h.cur);rows[i].c[h.cur]+=c.tot;rows[i].eur+=c.eur;sum.hotel[h.cur]+=c.gr;sum.pasti[h.cur]+=c.pasti;sumE.hotel+=c.gr/r;sumE.pasti+=c.pasti/r}});
- S.exc.forEach(e=>{const i=dayIdx(e.day);const c=excCalc(e);if(i<0||!c.gr)return;rows[i].c[e.cur]+=c.gr;rows[i].eur+=c.eur;const k='c:'+excCat(e);sum[k][e.cur]+=c.gr;sumE[k]+=c.eur});
+ S.days.forEach((d,i)=>{const h=d.hotel,c=hotelCalc(d);if(c.tot){const r=rate(h.cur),cg=h.pag==='Corrispondente'&&norm(h.name)?c.gr:0;rows[i].c[h.cur]+=c.tot-cg;rows[i].eur+=c.eur-(r?cg/r:0);sum.hotel[h.cur]+=c.gr;sum.pasti[h.cur]+=c.pasti;sumE.hotel+=c.gr/r;sumE.pasti+=c.pasti/r}});
+ S.exc.forEach(e=>{const i=dayIdx(e.day);const c=excCalc(e);if(i<0||!c.gr)return;if(!e.corr){rows[i].c[e.cur]+=c.gr;rows[i].eur+=c.eur}const k='c:'+excCat(e);sum[k][e.cur]+=c.gr;sumE[k]+=c.eur});
+ corrPlan().forEach(p=>{const i=dayIdx(p.day),r=rate(p.cur);if(i<0)return;rows[i].c[p.cur]+=p.v;rows[i].eur+=r?p.v/r:0});
  const tc=[0,1,2,3,4].map(c=>rows.reduce((a,r)=>a+r.c[c],0));const te=rows.reduce((a,r)=>a+r.eur,0);
  const used=[0,1,2,3,4].filter(c=>tc[c]);
  return{rows,sum,sumE,tc,te,used}}
@@ -1103,9 +1107,15 @@ function vParams(){const last=S.days.length?dateOf(S.days.length-1):'—';return
    <label class="w-m">Data di partenza<input id="p-start" data-f="start" type="date" value="${esc(S.start)}"></label>
    <label class="w-xs">Giorni<input id="p-days" data-f="ndays" type="number" min="1" max="120" value="${S.days.length}"></label>
    <label>Fine<span class="calc pfine">${esc(last)}</span></label></div>
-  ${num(S.p.tlfMin)&&!tlfOn()?`<div class="note tlfwarn">⚠ TLF non applicata: siete in ${P()}, la TLF parte da ${num(S.p.tlfMin)} persone.</div>`:''}
+  ${num(S.p.tlfMin)&&!tlfOn()?`<div class="note tlfwarn">⚠ TLF non applicata: siete in ${P()}, la TLF parte da ${num(S.p.tlfMin)} persone (vale solo dove hai indicato «TLF ottenuta anche sotto il minimo»).</div>`:''}
   </div><div class="curs">${'<span></span><span class="note">Valuta</span><span class="note">Cambio per 1 €</span>'.replace('<span></span>','<span></span>')}<span class="note cs2 hd2"></span><span class="note hd2">Valuta</span><span class="note hd2">Cambio per 1 €</span>${S.cur.map((c,i)=>`<span class="note${i%2?' cs2':''}">${i+1}</span><input id="cn-${i}" data-f="cn" data-k="${i}" aria-label="Nome valuta ${i+1}" value="${esc(c.name)}"><input id="cr-${i}" data-f="cr" data-k="${i}" type="number" step="any" aria-label="Cambio valuta ${i+1} per 1 euro" value="${esc(c.rate)}">`).join('')}</div></div>`}
 // prezzo stimato di una tappa facoltativa, preso dall'escursione dello stesso giorno con il nome più simile
+// cambiando «Facoltativa» in Escursioni si aggiorna anche la scritta «(facoltativo)» nella tappa dell'itinerario dello stesso giorno
+function excFacSync(e){const on=!!e.fac,re=/\s*\(facoltativ[oa]\)/i;if(!on)e.prog=String(e.prog||'').replace(re,'');
+ const d=S.days.find(x=>x.id===e.day);if(!d)return;const tk=escTok(String(e.prog||'').replace(re,''));if(!tk.length)return;let best=null,bs=0;
+ txOf(d).forEach((x,k)=>{if(x.m==='Volo')return;const parts=String(x.ds||'').split(/(;|\n|,\s)/);parts.forEach((p,pi)=>{if(pi%2)return;const t=escTok(p.replace(re,''));const sc=tk.filter(w=>t.includes(w)).length;if(sc>bs){bs=sc;best={x,parts,pi}}})});
+ if(!best)return;const p=best.parts[best.pi],has=re.test(p);if(on===has)return;
+ best.parts[best.pi]=on?p.replace(/\s+$/,'')+' (facoltativo)'+(p.match(/\s+$/)||[''])[0]:p.replace(re,'');best.x.ds=best.parts.join('')}
 function facPrice(d,ds){ds=String(ds||'');if(!/\(facoltativ/i.test(ds))return null;const tk=escTok(ds.replace(/\(facoltativ[oa]\)/i,''));
  const L=(S.exc||[]).filter(e=>e.day===d.id&&(excFac(e)||/\(facoltativ/i.test(e.prog||'')));let best=null,bs=0;
  L.forEach(e=>{const et=escTok(String(e.prog||'').replace(/\(facoltativ[oa]\)/i,''));const sc=tk.filter(w=>et.includes(w)).length;if(sc>bs){bs=sc;best=e}});
@@ -1167,13 +1177,13 @@ function vHotel(){const hc={};let ci=0;const hg={};hotelGroups().forEach((g,gi)=
   <section class="hsec hs-cost"><h3>Costo</h3>
    <div class="hf">
     <label class="w-s">Valuta<select id="h-cur-${d.id}" ${sh('cur')}>${curOpts(h.cur)}</select></label>
-    <label class="w-s">Tipo<select id="h-tipo-${d.id}" ${sh('tipo')}>${[['Gruppo','Gruppo'],['Pax','Pax'],['Pax+TLF','Pax + TLF']].map(([v,l])=>`<option value="${v}"${(h.tipo==='Gruppo+TLF'?'Gruppo':(h.tipo||'Gruppo'))===v?' selected':''}>${l}</option>`).join('')}</select></label></div>
+    <label class="w-s">Tipo<select id="h-tipo-${d.id}" ${sh('tipo')}>${[['Gruppo','Gruppo'],['Pax','Pax'],['Pax+TLF','Pax + TLF'],['Pax+TLF!','Pax + TLF ottenuta (anche sotto il minimo)']].map(([v,l])=>`<option value="${v}"${(h.tipo==='Gruppo+TLF'?'Gruppo':(h.tipo||'Gruppo'))===v?' selected':''}>${l}</option>`).join('')}</select></label></div>
    <div class="hf">
     ${g.map(j=>{const x=S.days[j];return `<label class="w-s">${multi?'Notte '+esc(dateShort(j).split(' ').pop()):'Importo'}<input id="h-imp-${x.id}" data-f="h" data-d="${x.id}" data-k="imp" type="number" step="any" min="0" placeholder="0 se pagata" value="${esc(x.hotel.imp)}"></label>`}).join('')}</div>
   </section>
   <section class="hsec hs-pren"><h3>Prenotazione</h3>
    <div class="hf">
-    <label class="w-s">Pagamento<select id="h-pag-${d.id}" ${sh('pag')}>${['','Anticipato','Sul posto'].map(v=>`<option value="${v}"${(h.pag||'')===v?' selected':''}>${v||'—'}</option>`).join('')}</select></label>
+    <label class="w-s">Pagamento<select id="h-pag-${d.id}" ${sh('pag')}>${['','Anticipato','Sul posto','Corrispondente'].map(v=>`<option value="${v}"${(h.pag||'')===v?' selected':''}>${v||'—'}</option>`).join('')}</select></label>
     <label class="w-s">Contatto<select id="h-cont-${d.id}" ${sh('cont')}>${['','Booking','Diretto'].map(v=>`<option value="${v}"${(h.cont||'')===v?' selected':''}>${v||'—'}</option>`).join('')}</select></label></div>
    <div class="hf">
     <label class="w-m">Canc. gratuita entro<input id="h-canc-${d.id}" ${sh('canc')} type="date" value="${esc(h.canc)}"></label>
@@ -1207,13 +1217,13 @@ function hotelLinks(d,ids=[d.id]){const linked=S.exc.filter(e=>ids.includes(e.hd
 let OPEN={soldi:false,voce:false};
 let RHP={open:null,busy:null,msg:null,edit:null,ask:false};
 const HL={
- it:{loc:'it-IT',name:'Italiano',title:'Riepilogo prenotazione',hotel:'Hotel',addr:'Indirizzo',group:'Gruppo',cin:'Arrivo (check-in)',cout:'Partenza (check-out)',nights:'Notti',pax:'Persone',paxTl:(n)=>`${n} (${n-1} + 1 accompagnatore)`,rooms:'Camere',pay:'Pagamento',payV:{'Anticipato':'anticipato','Sul posto':'sul posto'},
+ it:{loc:'it-IT',name:'Italiano',title:'Riepilogo prenotazione',hotel:'Hotel',addr:'Indirizzo',group:'Gruppo',cin:'Arrivo (check-in)',cout:'Partenza (check-out)',nights:'Notti',pax:'Persone',paxTl:(n)=>`${n} (${n-1} + 1 accompagnatore)`,rooms:'Camere',pay:'Pagamento',payV:{'Anticipato':'anticipato','Sul posto':'sul posto','Corrispondente':'tramite il corrispondente'},
   desc:'Descrizione',date:'Data',amount:'Importo',total:'Totale',night:'Pernottamento del gruppo',bf:'colazione inclusa',lu:'pranzo incluso',di:'cena inclusa',meal:{c:'Colazione',p:'Pranzo',d:'Cena'},mealFor:(m,n)=>`${m} per ${n} persone`,exc:'Servizio',tlFree:'accompagnatore gratuito',note:'Documento di riepilogo per la prenotazione del gruppo.'},
- en:{loc:'en-GB',name:'English',title:'Booking summary',hotel:'Hotel',addr:'Address',group:'Group',cin:'Check-in',cout:'Check-out',nights:'Nights',pax:'Guests',paxTl:(n)=>`${n} (${n-1} + 1 tour leader)`,rooms:'Rooms',pay:'Payment',payV:{'Anticipato':'in advance','Sul posto':'on site'},
+ en:{loc:'en-GB',name:'English',title:'Booking summary',hotel:'Hotel',addr:'Address',group:'Group',cin:'Check-in',cout:'Check-out',nights:'Nights',pax:'Guests',paxTl:(n)=>`${n} (${n-1} + 1 tour leader)`,rooms:'Rooms',pay:'Payment',payV:{'Anticipato':'in advance','Sul posto':'on site','Corrispondente':'via the local agent'},
   desc:'Description',date:'Date',amount:'Amount',total:'Total',night:'Group accommodation',bf:'breakfast included',lu:'lunch included',di:'dinner included',meal:{c:'Breakfast',p:'Lunch',d:'Dinner'},mealFor:(m,n)=>`${m} for ${n} people`,exc:'Service',tlFree:'tour leader free of charge',note:'Summary of the group booking.'},
- es:{loc:'es-ES',name:'Español',title:'Resumen de la reserva',hotel:'Hotel',addr:'Dirección',group:'Grupo',cin:'Llegada (check-in)',cout:'Salida (check-out)',nights:'Noches',pax:'Personas',paxTl:(n)=>`${n} (${n-1} + 1 guía acompañante)`,rooms:'Habitaciones',pay:'Pago',payV:{'Anticipato':'por adelantado','Sul posto':'en el hotel'},
+ es:{loc:'es-ES',name:'Español',title:'Resumen de la reserva',hotel:'Hotel',addr:'Dirección',group:'Grupo',cin:'Llegada (check-in)',cout:'Salida (check-out)',nights:'Noches',pax:'Personas',paxTl:(n)=>`${n} (${n-1} + 1 guía acompañante)`,rooms:'Habitaciones',pay:'Pago',payV:{'Anticipato':'por adelantado','Sul posto':'en el hotel','Corrispondente':'a través del corresponsal'},
   desc:'Descripción',date:'Fecha',amount:'Importe',total:'Total',night:'Alojamiento del grupo',bf:'desayuno incluido',lu:'almuerzo incluido',di:'cena incluida',meal:{c:'Desayuno',p:'Almuerzo',d:'Cena'},mealFor:(m,n)=>`${m} para ${n} personas`,exc:'Servicio',tlFree:'guía acompañante gratis',note:'Resumen de la reserva del grupo.'},
- fr:{loc:'fr-FR',name:'Français',title:'Récapitulatif de réservation',hotel:'Hôtel',addr:'Adresse',group:'Groupe',cin:'Arrivée (check-in)',cout:'Départ (check-out)',nights:'Nuits',pax:'Personnes',paxTl:(n)=>`${n} (${n-1} + 1 accompagnateur)`,rooms:'Chambres',pay:'Paiement',payV:{'Anticipato':"à l'avance",'Sul posto':'sur place'},
+ fr:{loc:'fr-FR',name:'Français',title:'Récapitulatif de réservation',hotel:'Hôtel',addr:'Adresse',group:'Groupe',cin:'Arrivée (check-in)',cout:'Départ (check-out)',nights:'Nuits',pax:'Personnes',paxTl:(n)=>`${n} (${n-1} + 1 accompagnateur)`,rooms:'Chambres',pay:'Paiement',payV:{'Anticipato':"à l'avance",'Sul posto':'sur place','Corrispondente':'via le correspondant'},
   desc:'Description',date:'Date',amount:'Montant',total:'Total',night:'Hébergement du groupe',bf:'petit-déjeuner inclus',lu:'déjeuner inclus',di:'dîner inclus',meal:{c:'Petit-déjeuner',p:'Déjeuner',d:'Dîner'},mealFor:(m,n)=>`${m} pour ${n} personnes`,exc:'Service',tlFree:'accompagnateur gratuit',note:'Récapitulatif de la réservation du groupe.'}};
 // traduce i nomi delle escursioni (testo libero) con Claude, se disponibile; altrimenti restano come scritti
 async function trList(list,lang){if(lang==='it'||!list.length||!SAMPLE)return list;
@@ -1481,10 +1491,11 @@ function excRow(e){return `<div class="exrow" id="ex-${e.id}">
    <label>Importo<select id="e-tipo-${e.id}" data-f="e" data-e="${e.id}" data-k="tipo"><option value="pax"${e.tipo==='pax'?' selected':''}>a persona</option><option value="gr"${e.tipo==='gr'?' selected':''}>totale gruppo</option></select></label>
    <label>Valore<input id="e-imp-${e.id}" data-f="e" data-e="${e.id}" data-k="imp" type="number" step="any" min="0" placeholder="0 se gratis" value="${esc(e.imp)}"></label>
    <label>Durata<input id="e-dur-${e.id}" data-f="e" data-e="${e.id}" data-k="dur" value="${esc(e.dur||'')}" title="Es. 1h30 o 45 min"></label>
-   <label>TLF gratis<select id="e-tlf-${e.id}" data-f="e" data-e="${e.id}" data-k="tlf"><option value="0"${!e.tlf?' selected':''}>No</option><option value="1"${e.tlf?' selected':''}>Sì</option></select></label>
+   <label>TLF gratis<select id="e-tlf-${e.id}" data-f="e" data-e="${e.id}" data-k="tlf"><option value="0"${!e.tlf?' selected':''}>No</option><option value="1"${e.tlf&&e.tlf!=='f'?' selected':''}>Sì</option><option value="2"${e.tlf==='f'?' selected':''}>Sì, ottenuta anche sotto il minimo</option></select></label>
    <label>Facoltativa<select id="e-fac-${e.id}" data-f="e" data-e="${e.id}" data-k="fac" title="Le facoltative sono fuori cassa: non entrano nei totali"><option value="0"${!excFac(e)?' selected':''}>No</option><option value="1"${excFac(e)?' selected':''}>Sì, fuori cassa</option></select></label>
    ${excCat(e)==='Escursioni'?(()=>{const L=excLoc(e),st=dayStops(S.days.find(x=>x.id===e.day)),opts=st.some(x=>norm(x)===norm(L.loc))||!L.loc?st:[...st,L.loc];return `<label class="exloc"><span class="exll">Località${L.auto?' <small class="note" title="Proposta in automatico: scegli tu per confermarla">· proposta</small>':''}</span><select id="e-loc-${e.id}" data-f="e" data-e="${e.id}" data-k="loc">${opts.map(x=>`<option${norm(x)===norm(L.loc)?' selected':''}>${esc(x)}</option>`).join('')}</select></label>`})():''}
    <label>Categoria<select id="e-cat-${e.id}" data-f="e" data-e="${e.id}" data-k="cat">${(()=>{const L=tripCats(),c=excCat(e);return (L.includes(c)?L:[...L,c]).map(k=>`<option${c===k?' selected':''}>${esc(k)}</option>`).join('')})()}<option value="__new">Personalizzato…</option></select></label>
+   <label>Al corrispondente<select id="e-corr-${e.id}" data-f="e" data-e="${e.id}" data-k="corr" title="Pagata al corrispondente: i soldi escono nei giorni delle rate del corrispondente"><option value="0"${!e.corr?' selected':''}>No</option><option value="1"${e.corr?' selected':''}>Sì</option></select></label>
   </div></div>
  <div class="exhot">${linkedHotel(e)?(()=>{const lh=linkedHotel(e);return `<span class="exh-l">⌂ da pagare all'hotel</span><b>${esc(lh.hotel.name||'hotel')}</b>`})():''}</div>
  <div class="exres">
@@ -1496,6 +1507,30 @@ const exOn=c=>!EXF||EXF.has(c);
 function exFilterBar(){const U=exUsedCats();if(U.length<2)return '';const cnt=k=>S.exc.filter(e=>excCat(e)===k).length,all=!EXF;
  return `<div class="exfilt"><span class="note exfl">Mostra</span>${U.map(k=>`<button class="chip${exOn(k)?' on':''}" data-a="exfilt" data-k="${esc(k)}" type="button">${esc(k)} <small>${cnt(k)}</small></button>`).join('')}</div>
   <details class="exfiltm"><summary class="btn">Categorie: ${all?'tutte':esc(U.filter(exOn).join(', '))} ▾</summary><div class="exfmenu">${U.map(k=>`<label class="ccpk"><input type="checkbox" data-a="exfilt" data-k="${esc(k)}"${exOn(k)?' checked':''}><span><b>${esc(k)}</b><small>${cnt(k)} voci</small></span></label>`).join('')}</div></details>`}
+/* ---------- Corrispondente: hotel ed escursioni pagati a lui, in una o più rate ---------- */
+function corrData(){S.corr=S.corr||{};if(!Array.isArray(S.corr.rate))S.corr.rate=[];return S.corr}
+function corrItems(){const out=[];S.days.forEach(d=>{const h=d.hotel;if(h.pag!=='Corrispondente'||!norm(h.name))return;const c=hotelCalc(d);if(c.gr)out.push({k:'h'+d.id,t:'Hotel '+h.name,day:d.id,cur:+h.cur||0,v:c.gr})});
+ (S.exc||[]).forEach(e=>{if(!e.corr)return;const c=excCalc(e);if(c.gr&&dayIdx(e.day)>=0)out.push({k:'e'+e.id,t:e.prog||'Escursione',day:e.day,cur:+e.cur||0,v:c.gr})});return out}
+const corrDayId=()=>{const e=(S.exc||[]).find(x=>excCat(x)==='Corrispondente'&&dayIdx(x.day)>=0);return e?e.day:(S.days[0]||{}).id};
+const corrE=(v,c)=>{const r=rate(c);return r?num(v)/r:0};
+function corrTotEur(){return corrItems().reduce((a,x)=>a+corrE(x.v,x.cur),0)}
+const corrRates=()=>corrData().rate.filter(r=>num(r.v)>0&&dayIdx(r.day)>=0);
+// quando escono i soldi: le rate previste (e l'eventuale resto in euro nel giorno dell'ultima), altrimenti tutto nel giorno del corrispondente
+function corrPlan(){const I=corrItems();if(!I.length)return[];const R=corrRates();if(!R.length){const d=corrDayId();return I.map(x=>({day:d,cur:x.cur,v:x.v}))}
+ const out=R.map(r=>({day:r.day,cur:+r.cur||0,v:num(r.v)})),rest=corrTotEur()-out.reduce((a,r)=>a+corrE(r.v,r.cur),0);
+ if(rest>0.5)out.push({day:R.slice().sort((a,b)=>dayIdx(a.day)-dayIdx(b.day))[R.length-1].day,cur:0,v:rest,rest:true});return out}
+function corrPaid(){let eur=0,n=0;if(typeof ccData!=='function')return{eur,n};ccData().mv.forEach(x=>{if(x.type!=='sp'||!num(x.v))return;if(x.src==='corr'||(!x.src&&x.cat==='Corrispondente')){eur+=ccEur(x.v,+x.cur||0);n++}});return{eur,n}}
+function corrStatus(){const tot=corrTotEur(),R=corrRates();if(!R.length){const i=dayIdx(corrDayId());return `Nessuna rata: si paga tutto il giorno ${i+1} (${esc(dateShort(i))}), ognuna nella sua valuta${(S.exc||[]).some(x=>excCat(x)==='Corrispondente')?' — è il giorno dell\'escursione «Corrispondente»':''}.`}
+ const pr=R.reduce((a,r)=>a+corrE(r.v,r.cur),0),d=tot-pr;return `Rate: ${fmt(pr,0)} € su ${fmt(tot,0)} €${d>0.5?` · <b class="bad">mancano ${fmt(d,0)} €</b> (contati in euro nel giorno dell'ultima rata)`:d<-0.5?` · <b>${fmt(-d,0)} € in più del totale</b>`:' · ✓ coperto'}`}
+function vCorr(){const I=corrItems(),C=corrData(),np=P()||1;if(!I.length&&!C.rate.length)return '';const cs=cassaCurs(),tot=corrTotEur(),byc={};I.forEach(x=>byc[x.cur]=(byc[x.cur]||0)+x.v);
+ const rows=I.map(x=>{const i=dayIdx(x.day);return `<tr><td><small class="cpp">G${i+1}</small>${esc(x.t)}</td><td class="m">${fmt(x.v,+x.cur?0:2)} ${esc(curName(x.cur))}</td><td class="m">${fmt(corrE(x.v,x.cur),0)} €</td></tr>`}).join('');
+ const rr=C.rate.map((r,i)=>`<div class="corrr"><select data-f="corr" data-i="${i}" data-k="day" aria-label="Giorno della rata">${S.days.map((d,j)=>`<option value="${d.id}"${d.id===r.day?' selected':''}>G${j+1} · ${esc(dateShort(j))}</option>`).join('')}</select><select data-f="corr" data-i="${i}" data-k="cur" aria-label="Valuta della rata">${cs.map(c=>`<option value="${c}"${+r.cur===c?' selected':''}>${esc(curName(c))}</option>`).join('')}</select><input data-f="corr" data-i="${i}" data-k="v" type="number" step="any" inputmode="decimal" value="${esc(r.v??'')}" placeholder="Importo" aria-label="Importo della rata"><button class="btn del" data-a="corrdel" data-i="${i}" type="button" aria-label="Togli la rata">×</button></div>`).join('');
+ return `<details class="card cdet corrbox" id="det-corr"${OPEN.corr?' open':''}><summary><h2>🤝 Corrispondente</h2><b class="corrsum">${fmt(tot,0)} €<small>${fmt(tot/np,0)} € a testa</small></b></summary>
+  ${I.length?`<div class="tw"><table><thead><tr><th>Voce</th><th>Importo</th><th>≈ €</th></tr></thead><tbody>${rows}<tr class="tot"><td><b>Totale</b></td><td class="m">${Object.entries(byc).map(([c,v])=>`${fmt(v,+c?0:2)} ${esc(curName(+c))}`).join(' + ')}<small class="cpp">${Object.entries(byc).map(([c,v])=>`${fmt(v/np,+c?0:2)}`).join(' + ')} a testa</small></td><td class="m"><b>${fmt(tot,0)} €</b><small class="cpp"><b>${fmt(tot/np,2)} € a testa</b></small></td></tr></tbody></table></div>`:'<p class="note">Nessuna voce: metti «Corrispondente» in Pagamento di un hotel o «Al corrispondente: Sì» in un\'escursione.</p>'}
+  <h3 style="margin:12px 0 6px;font-size:15px">Rate di pagamento</h3>${rr}<button class="btn" data-a="corradd" type="button">+ Rata</button>
+  <p class="note" id="corrst" style="margin:8px 0 0">${corrStatus()}</p>
+  <p class="note" style="margin:4px 0 0">Notti ed escursioni restano nel loro giorno; nei soldi richiesti per giorno, nel calendario dei cambi e in Cassa contano i giorni delle rate.</p></details>`}
+function corrBoxUpd(){const b=document.getElementById('det-corr'),h=vCorr();if(b){if(h)b.outerHTML=h;else b.remove()}else if(h&&tab==='exc'){const f=document.getElementById('exfactot');if(f)f.insertAdjacentHTML('afterend',h)}}
 function vExc(){const fx=e=>exOn(excCat(e));
  const chips=exFilterBar()+dayChips({},null,new Set(S.days.filter(d=>!S.exc.some(e=>e.day===d.id&&fx(e))).map(d=>d.id)));const groups=S.days.map((d,i)=>({d,i,list:S.exc.filter(e=>e.day===d.id&&fx(e))})).filter(g=>SELDAY==='all'?g.list.length:g.d.id===SELDAY);
  const cards=groups.map(({d,i,list})=>`<div class="card exday ${(i%2)?'dB':'dA'}">
@@ -1503,7 +1538,7 @@ function vExc(){const fx=e=>exOn(excCat(e));
    <div class="extot" id="exd${d.id}"></div></div>${dayTime(d)}${stuPanel(d)}
   ${list.length?list.map((e,j)=>excRow(e).replace('<div class="exrow"',`<div class="exrow${j%2?' exalt':''}${excFac(e)?' exfacr':''}"`)).join(''):`<p class="note" style="margin:10px 0">${EXF&&S.exc.some(e=>e.day===d.id)?'Nessuna voce delle categorie scelte in questo giorno.':'Nessuna escursione in questo giorno.'}</p>`}
   <button class="btn" data-a="addexc" data-d="${d.id}" type="button">+ Escursione nel giorno ${i+1}</button></div>`).join('');
- return chips+`<div class="card exfacbox" id="exfactot"></div>`+(cards||`<div class="card note">Nessuna escursione. Aggiungile qui sotto o importale dalla scheda Importa e backup.</div>`)+(SELDAY!=='all'?'':
+ return chips+`<div class="card exfacbox" id="exfactot"></div>`+vCorr()+(cards||`<div class="card note">Nessuna escursione. Aggiungile qui sotto o importale dalla scheda Importa e backup.</div>`)+(SELDAY!=='all'?'':
  `<div class="card" style="display:flex;gap:8px;flex-wrap:wrap;align-items:end"><label style="flex:0 1 220px">Aggiungi un'escursione al giorno<select id="exAddDay">${S.days.map((d,i)=>`<option value="${d.id}">${i+1} · ${esc(dateShort(i))}${notte(d)?' · '+esc(notte(d)):''}</option>`).join('')}</select></label><button class="btn pri" data-a="addexc" type="button">+ Escursione</button></div>`)}
 // viaggio concluso con la cassa: previsto e speso reale per voce, in euro
 function riepReal(){const st=tripStats(CUR);if(!st.real)return '';const T=totals(),C=ccData(),np=C.people.length||P(),pp=v=>fmt(v/np,0),g=v=>fmt(v,0);
@@ -2087,7 +2122,7 @@ async function makeDiaryPDF(){await loadScript(LIB.jspdf);const{jsPDF}=window.js
   const h=d.hotel;if(h&&String(h.name||'').trim()&&!/^(volo|casa|aereo)$/i.test(String(h.name).trim())){yy+=1.2;const info=[h.addr,h.tel].filter(x=>String(x||'').trim()).join('  ·  ');
    if(draw){doc.setFillColor(255,255,255);doc.setDrawColor(...green);doc.setLineWidth(0.3);doc.rect(X,yy-3.8,TW,6.4,'FD');doc.setFillColor(...green);doc.rect(X,yy-3.8,16,6.4,'F')}
    font(7,'bold',[255,255,255]);tt('HOTEL',X+8,yy+0.4,{align:'center'});font(8.6,'bold',ink);tt(safe(h.name),X+19,yy+0.4);let w=doc.getTextWidth(safe(h.name)+' ');
-   if(!blank(h.imp)){const tp=h.tipo||'Gruppo',hgr=tp.startsWith('Gruppo'),c=safe(`(${moCost(num(h.imp),h.cur,hgr,!hgr&&tp==='Pax+TLF',true)})`);font(8.6,'normal',light);tt(c,X+19+w,yy+0.4);w+=doc.getTextWidth(c+'  ')}
+   if(!blank(h.imp)){const tp=h.tipo||'Gruppo',hgr=tp.startsWith('Gruppo'),c=safe(`(${moCost(num(h.imp),h.cur,hgr,!hgr&&tp.startsWith('Pax+TLF'),true)})`);font(8.6,'normal',light);tt(c,X+19+w,yy+0.4);w+=doc.getTextWidth(c+'  ')}
    if(info){font(7.8,'normal',mut);w+=1;tt(safe(doc.splitTextToSize(info,Math.max(10,TW-24-w))[0]||''),X+19+w,yy+0.4)}yy+=6}
   return yy+3};
  S.days.forEach((d,i)=>{const end=day(i,y,false);if(end>BOT&&y>45){foot();doc.addPage();y=M+4}y=day(i,y,true)+2});
@@ -2648,7 +2683,7 @@ function moFromTrip(sec){const DC=moDayCountries(),out=[],RL=moReal();
   const fl=[...new Set(t.flatMap(x=>x.m==='Volo'?(x.voli||[]).filter(f=>f.da||f.a||f.nv).map(flLine):[]))],ds=t.filter(x=>!(x.m==='Volo'&&(x.voli||[]).some(f=>f.da||f.a||f.nv))).map(x=>String(x.ds||'').trim()).filter(Boolean);
   out.push({data:moDate(i),tappe:tp.join(';'),mezzi:j(t.map(x=>x.m)),dist:j(t.map(x=>x.km)),tempi:j(t.map(x=>x.h)),note:fl.concat(ds).join('\n')})});
  if(sec==='pern'){const seen=new Set();S.days.forEach(d=>{const h=d.hotel,n=String(h.name||'').trim();if(!n||/^(volo|casa|aereo)$/i.test(n)||seen.has(norm(n)))return;seen.add(norm(n));
-  const tp=h.tipo||'Gruppo',hgr=tp.startsWith('Gruppo'),htl=tp==='Pax+TLF';let pp=blank(h.imp)?'':moCost(num(h.imp),h.cur,hgr,!hgr&&htl,true);
+  const tp=h.tipo||'Gruppo',hgr=tp.startsWith('Gruppo'),htl=tp.startsWith('Pax+TLF');let pp=blank(h.imp)?'':moCost(num(h.imp),h.cur,hgr,!hgr&&htl,true);
   {const hd=S.days.filter(x=>norm(x.hotel.name)===norm(n)),src=hd.flatMap(x=>RL.Rm['h'+x.id]||[]),byName=RL.X.filter(m=>m.cat==='Hotel'&&norm(m.t).includes(norm(n)));
    if(src.length||byName.length){const cur=+h.cur,tot=byName.length?moSumIn(src.concat(byName),cur):hd.reduce((a,x)=>{const r=RL.Rm['h'+x.id];return a+(r?moSumIn(r,cur):hotelCalc(x).gr)},0);
     const notte=tot/Math.max(1,hd.length);pp=moCost(hgr?notte:notte/Math.max(1,htl?P()-1:P()),cur,hgr,!hgr&&htl,true)}}
@@ -2992,7 +3027,7 @@ function relDocx(){const R=relData(),h=R.h;
 async function relDownload(){const R=relData();REL.msg=null;try{const name=[R.h.cod,fname(tripFull()),'Relazione'].filter(Boolean).join('-')+'.docx';const ok=await saveFile(name,relDocx());REL.msg=ok?['ok','Word pronto: '+name+'. Aprendolo, Word può chiederti di aggiornare il sommario: rispondi Sì.']:null}catch(e){REL.msg=['bad',(e&&e.message)||String(e)]}render()}
 
 /* ---------- Cassa Comune: cassiere, raccolte, cambi, spese condivise (tipo Tricount) ---------- */
-let CCDAY=null,CCPICK=false,CCSEL=new Set(),CCALLD=false,CCLAST=null,CCTYPE='',CCED=null,CCRATA={},CCCLOSE=null,CCMSG='',CCCAT='';
+let CCRATAC={};let CCDAY=null,CCPICK=false,CCSEL=new Set(),CCALLD=false,CCLAST=null,CCTYPE='',CCED=null,CCRATA={},CCCLOSE=null,CCMSG='',CCCAT='';
 const CCT={adj:['Rettifica cassa','⚖️'],sp:['Spesa','💳'],in:['Versamento','💰'],cx:['Cambio Cassa','💱'],gx:['Cambio e Ridistribuzione','💱'],out:['Ridistribuzione','↩︎']};
 function ccData(){S.cc=S.cc||{};const C=S.cc;
  if(!Array.isArray(C.people)||!C.people.length){C.people=Array.from({length:P()},(_,i)=>({id:'p'+(i+1),n:i===0?'Mirko (TL)':'Partecipante '+(i+1)}))}
@@ -3041,13 +3076,14 @@ const ccIsRate=t=>/benzin|carburant|gasolio|diesel|fuel/i.test(String(t||''));
 // spese già impostate nel programma (hotel, pasti, escursioni): sempre divise tra tutti, così lo sconto TLF va a beneficio del gruppo
 function ccPlanned(){const all=ccAllIds(),out=[];
  S.days.forEach((d,i)=>{const h=d.hotel,c=hotelCalc(d),r=rate(h.cur);
-  if(norm(h.name)&&c.gr)out.push({k:'h'+d.id,g:'hotel',day:d.id,t:'Hotel '+h.name,cat:'Hotel',cur:+h.cur,v:Math.round(c.gr),for:all});
+  if(norm(h.name)&&c.gr&&h.pag!=='Corrispondente')out.push({k:'h'+d.id,g:'hotel',day:d.id,t:'Hotel '+h.name,cat:'Hotel',cur:+h.cur,v:Math.round(c.gr),for:all});
   if(c.ph)out.push({k:'m'+d.id,g:'pasti',day:d.id,t:'Pasti in hotel '+h.name,cat:'Pasto',cur:+h.cur,v:Math.round(c.ph),for:all});
   if(r)[['c','Colazione'],['p','Pranzo'],['d','Cena']].forEach(([k,n])=>{const v=h[k]?0:num(S.meals[k])*r*P();if(v)out.push({k:'s'+k+d.id,g:'pasti',m:k,skip:!!(h.ms&&h.ms[k]),day:d.id,t:n,cat:'Pasto',cur:+h.cur,v:Math.round(v),for:all,est:true})});
-  S.exc.filter(e=>e.day===d.id).forEach(e=>{const ce=excCalcRaw(e);if(ce.gr)out.push({k:'e'+e.id,e:e.id,g:ccIsRate(e.prog)?'rate':'exc',skip:!!e.skip,day:d.id,t:e.prog||'Escursione',cat:excCat(e),cur:+e.cur,v:Math.round(ce.gr),for:all})})});
+  S.exc.filter(e=>e.day===d.id&&!e.corr).forEach(e=>{const ce=excCalcRaw(e);if(ce.gr)out.push({k:'e'+e.id,e:e.id,g:ccIsRate(e.prog)?'rate':'exc',skip:!!e.skip,day:d.id,t:e.prog||'Escursione',cat:excCat(e),cur:+e.cur,v:Math.round(ce.gr),for:all})})});
+ const ct=corrTotEur();if(ct>0.5){const R=corrRates();out.push({k:'corr',g:'corr',day:R.length?R[0].day:corrDayId(),t:'Corrispondente',cat:'Corrispondente',cur:0,v:Math.round(ct),n:corrItems().length,for:all})}
  return out}
 // valuta che si usa quel giorno secondo il programma (la prima della giornata)
-function ccDayCur(day){const p=ccPlanned().find(x=>x.day===day&&+x.cur&&!x.skip);if(p)return +p.cur;const i=dayIdx(day),h=i>=0?S.days[i].hotel:null;return h&&norm(h.name)&&+h.cur?+h.cur:null}
+function ccDayCur(day){const p=ccPlanned().find(x=>x.day===day&&+x.cur&&!x.skip&&x.g!=='corr');if(p)return +p.cur;const i=dayIdx(day),h=i>=0?S.days[i].hotel:null;return h&&norm(h.name)&&+h.cur?+h.cur:null}
 const ccDayOpt=sel=>S.days.map((d,i)=>`<option value="${d.id}"${d.id===sel?' selected':''}>${esc(ddmm(i))} · G${i+1}</option>`).join('');
 const ccCurOpt=(sel,list)=>list.map(c=>`<option value="${c}"${+sel===c?' selected':''}>${esc(curName(c))}</option>`).join('');
 const ddmm=i=>{const x=dObj(i);return x?String(x.getDate()).padStart(2,'0')+'/'+String(x.getMonth()+1).padStart(2,'0'):'G'+(i+1)};
@@ -3136,6 +3172,11 @@ function ccNewMv(ty){const C=ccData(),cs=cassaCurs(),loc=cs.find(c=>c)||0,day=CC
 /* ---- Dal programma ---- */
 function ccPickPanel(){const C=ccData(),used=new Set(C.mv.flatMap(x=>[x.src,...(x.also||[])]).filter(Boolean)),L=ccPlanned(),here=CCDAY!=='all'?CCDAY:null;
  const item=p=>{const i=dayIdx(p.day),cn=esc(curName(p.cur)),sk=p.m?`data-m="${p.m}" data-d="${p.day}"`:`data-e="${p.e}"`;
+  if(p.g==='corr'){const pd=corrPaid(),rest=Math.max(0,p.v-pd.eur),pc=p.v?Math.min(100,pd.eur/p.v*100):0,R=corrRates(),cs=cassaCurs(),rc=CCRATAC.corr??(R.length?+R[0].cur:0);
+   return `<div class="ccpk rate"><div class="ccpkr"><b>🤝 Corrispondente</b><span class="note">${fmt(p.v,0)} € · ${fmt(p.v/(P()||1),0)} € a testa · ${p.n} ${p.n===1?'voce':'voci'}</span></div><div class="ccprog"><i style="width:${pc}%"></i></div>
+    <div class="ccpkr note"><span>pagati ≈ ${fmt(pd.eur,0)} €${pd.n?` in ${pd.n} ${pd.n===1?'rata':'rate'}`:''}</span><b>restano ≈ ${fmt(rest,0)} €</b></div>
+    ${R.length?`<div class="note">Previste: ${R.map(r=>`G${dayIdx(r.day)+1} ${fmt(num(r.v),+r.cur?0:2)} ${esc(curName(+r.cur||0))}`).join(' · ')}</div>`:''}
+    <div class="ccg2"><label class="ccsl">Rata di oggi<input data-f="ccrata" data-k="corr"${ccNum} value="${esc(CCRATA.corr??'')}"></label><label class="ccsl">Valuta<select data-f="ccratac" data-k="corr">${cs.map(c=>`<option value="${c}"${+rc===c?' selected':''}>${esc(curName(c))}</option>`).join('')}</select></label></div></div>`}
   if(p.g==='rate'){const pd=ccRatePaid(p),rest=Math.max(0,p.v-pd.v),pc=p.v?Math.min(100,pd.v/p.v*100):0;
    return `<div class="ccpk rate"><div class="ccpkr"><b>⛽ ${esc(p.t)}</b><span class="note">${fmt(p.v,0)} ${cn}</span></div><div class="ccprog"><i style="width:${pc}%"></i></div>
     <div class="ccpkr note"><span>pagati ${fmt(pd.v,0)}${pd.n?` in ${pd.n} ${pd.n===1?'rata':'rate'}`:''}</span><b>restano ${fmt(rest,0)}</b></div>
@@ -3143,9 +3184,9 @@ function ccPickPanel(){const C=ccData(),used=new Set(C.mv.flatMap(x=>[x.src,...(
   const u=used.has(p.k);
   if(p.skip)return `<div class="ccpk skip"><input type="checkbox" disabled><span><b>${esc(p.t)}</b><small>${here&&p.day===here?'':'G'+(i+1)+' · '}${fmt(p.v,0)} ${cn}</small><span class="ccpkb"><span class="pill">${p.m?'non fatto · tolto dal previsto':'non fatta · tolta dal previsto'}</span><button class="btn xs" data-a="ccskip" ${sk} type="button">↺ Rimetti</button></span></span></div>`;
   return `<div class="ccpk${u?' used':''}"><input type="checkbox" data-a="ccpk" data-k="${p.k}"${CCSEL.has(p.k)?' checked':''}${u?' disabled':''} aria-label="${esc(p.t)}"><span><b>${p.est?'🍽 ':''}${esc(p.t)}</b><small>${here&&p.day===here?'':'G'+(i+1)+' · '}${fmt(p.v,0)} ${cn}${p.est?' · stima':''}${u?' · già inserita':''}</small>${(p.g==='exc'||p.m)&&!u?`<span class="ccpkb"><button class="btn xs" data-a="ccskip" ${sk} type="button">✕ ${p.m?'Non fatto':'Non fatta'}</button></span>`:''}</span></div>`};
- const G=[['hotel','Hotel'],['pasti','Pasti non inclusi (stima) e in hotel'],['rate','Benzina a rate'],['exc','Escursioni e altre spese']];
+ const G=[['corr','Corrispondente a rate'],['hotel','Hotel'],['pasti','Pasti non inclusi (stima) e in hotel'],['rate','Benzina a rate'],['exc','Escursioni e altre spese']];
  const grp=list=>G.map(([g,n])=>{const z=list.filter(p=>p.g===g);return z.length?`<div class="ccpkg">${n}</div>${z.map(item).join('')}`:''}).join('');
- const rates=L.filter(p=>p.g==='rate'),mine=(here?L.filter(p=>p.day===here&&p.g!=='rate'):L.filter(p=>p.g!=='rate')).concat(rates),other=here?L.filter(p=>p.day!==here&&p.g!=='rate'):[];
+ const isR=p=>p.g==='rate'||p.g==='corr',rates=L.filter(isR),mine=(here?L.filter(p=>p.day===here&&!isR(p)):L.filter(p=>!isR(p))).concat(rates),other=here?L.filter(p=>p.day!==here&&!isR(p)):[];
  const nR=Object.values(CCRATA).filter(v=>num(v)>0).length,nS=CCSEL.size+nR;
  return ccSheet('yel',`<div class="ccshh"><b>📋 Dal programma</b><span class="note">${here?esc(ddmm(dayIdx(here)))+' · G'+(dayIdx(here)+1):'tutti i giorni'}</span></div>
   <p class="note" style="margin:0">${here?`Le spese scelte vanno nel giorno ${dayIdx(here)+1}, anche se nel programma erano in un altro giorno. I pasti entrano come «stima»: poi correggi l'importo vero con ✎.`:'Ogni spesa va nel suo giorno del programma; poi puoi cambiarlo.'}</p>
@@ -3242,11 +3283,12 @@ function ccPrev(){const C=ccData(),T=totals(),sp={},cat={};let catE={};const di=
  const crows=ks.map(k=>`<tr><td>${esc(k)}</td><td>${Object.entries(cat[k]).map(([c,v])=>`${fmt(v,0)} ${esc(curName(+c))}`).join(' + ')}</td><td class="m">${fmt(catE[k],0)}</td><td class="m">${fmt(catE[k]/np,0)}</td></tr>`).join('')+(ks.length>1?`<tr class="cctotr"><td><b>Totale</b></td><td></td><td class="m"><b>${fmt(totE,0)}</b></td><td class="m"><b>${fmt(totE/np,0)}</b></td></tr>`:'')+(()=>{const aE=ccAdjEur();if(Math.abs(aE)<0.5||!ks.length)return '';return `<tr><td>${aE>0?'Rientrati (rettifiche, es. prestiti restituiti)':'Usciti con rettifiche'}</td><td></td><td class="m">${aE>0?'−':'+'}${fmt(Math.abs(aE),0)}</td><td class="m">${aE>0?'−':'+'}${fmt(Math.abs(aE)/np,0)}</td></tr><tr class="cctotr"><td><b>Speso reale</b></td><td></td><td class="m"><b>${fmt(totE-aE,0)}</b></td><td class="m"><b>${fmt((totE-aE)/np,0)}</b></td></tr>`})();
  // voci pagate a rate (benzina)
  const rp=ccPlanned().filter(p=>p.g==='rate'),rr=rp.map(p=>{const pd=ccRatePaid(p),pc=p.v?Math.min(100,pd.v/p.v*100):0;return `<div class="ccpkr"><b>⛽ ${esc(p.t)}</b><span>${fmt(pd.v,0)} / ${fmt(p.v,0)} ${esc(curName(p.cur))}</span></div><div class="ccprog"><i style="width:${pc}%"></i></div><p class="note" style="margin:3px 0 8px">${pd.n} ${pd.n===1?'rata':'rate'} · restano ${fmt(Math.max(0,p.v-pd.v),0)}</p>`}).join('');
+ const cT=corrTotEur(),rrc=cT>0.5?(()=>{const pd=corrPaid(),pc=Math.min(100,pd.eur/cT*100);return `<div class="ccpkr"><b>🤝 Corrispondente</b><span>${fmt(pd.eur,0)} / ${fmt(cT,0)} €</span></div><div class="ccprog"><i style="width:${pc}%"></i></div><p class="note" style="margin:3px 0 8px">${pd.n} ${pd.n===1?'rata':'rate'} · restano ${fmt(Math.max(0,cT-pd.eur),0)} €</p>`})():'';
  const sk=S.exc.filter(e=>e.skip).map(e=>e.prog||'escursione').concat(S.days.flatMap((d,i)=>Object.keys(d.hotel.ms||{}).filter(k=>!d.hotel[k]).map(k=>`${MEALN[k]} G${i+1}`)));
  return `<details class="card cdet" id="det-ccprev"${OPEN.ccprev?' open':''}><summary><h2>Speso rispetto al previsto</h2></summary>
   ${rows?`<div class="tw"><table><thead><tr><th>Valuta</th><th>Previsto</th><th>Speso</th><th>Speso − previsto</th><th>Usato</th></tr></thead><tbody>${rows}</tbody></table></div>`:'<p class="note">Nessuna spesa ancora.</p>'}
   <p class="note" style="margin:6px 0 0">Previsto: quanto avevi messo nel programma (hotel, pasti, escursioni). Speso: le spese inserite qui, chiunque le abbia pagate. In rosso se hai speso più del previsto.${di<0?' Scegli un giorno in alto per vedere anche quel giorno e il progressivo fino a lì.':''}${sk.length?` Tolte dal previsto perché non fatte: ${sk.map(esc).join(', ')}.`:''}</p>
-  ${rr?`<h3 style="margin:14px 0 6px;font-size:15px">Benzina pagata a rate</h3>${rr}`:''}
+  ${rr||rrc?`<h3 style="margin:14px 0 6px;font-size:15px">Pagati a rate</h3>${rrc}${rr}`:''}
   ${crows?`<h3 style="margin:14px 0 6px;font-size:15px">Per categoria</h3><div class="tw"><table><thead><tr><th>Categoria</th><th>Speso</th><th>≈ € totale</th><th>≈ € a persona</th></tr></thead><tbody>${crows}</tbody></table></div><p class="note" style="margin:6px 0 0">A persona: totale diviso per i ${np} partecipanti della cassa.</p>`:''}</details>`}
 function ccCambi(){const C=ccData(),L=C.mv.filter(x=>(x.type==='cx'||x.type==='gx')&&num(x.v)).sort((a,b)=>dayIdx(a.day)-dayIdx(b.day));if(!L.length)return '';const cn=c=>esc(curName(+c||0));
  const rows=L.map(x=>{const n=(x.for||[]).length,fc=x.type==='gx'?+x.ec||0:+x.fc||0,dato=x.type==='gx'?ccSum(x):num(x.eur),r=dato?num(x.v)/dato:0;
@@ -3311,7 +3353,8 @@ async function roHotelLoad(){const out=[];for(const k of roHotelKeys()){let D=hp
   const h=(S.days.find(d=>norm(d.hotel.name)===k)||{hotel:{}}).hotel;out.push({k,D,addr:h.addr||'',tel:h.tel||'',pag:h.pag||'',paid:!!h.paid})}
  RO.docs={trip:CUR,list:out};if((tab==='rhotel'||tab==='riep')&&PHASE==='in')render()}
 // hotel pagato = tutte le sue notti con un importo sono già in Cassa Comune
-function rhState(k,paid){const ds=S.days.map((d,i)=>({d,i})).filter(o=>norm(o.d.hotel.name)===k),used=new Set(ccData().mv.map(x=>x.src).filter(Boolean)),pl=new Set(ccPlanned().map(p=>p.k)),rel=ds.filter(o=>pl.has('h'+o.d.id));
+function rhState(k,paid){const hh=(S.days.find(d=>norm(d.hotel.name)===k)||{hotel:{}}).hotel;if(hh.pag==='Corrispondente'){const ds=S.days.map((d,i)=>({d,i})).filter(o=>norm(o.d.hotel.name)===k),tt=corrTotEur();return{paid:tt>0.5&&corrPaid().eur>=tt-0.5,can:false,corr:true,dd:ds.length?ddmm(ds[0].i):'',days:ds.map(o=>o.i)}}
+ const ds=S.days.map((d,i)=>({d,i})).filter(o=>norm(o.d.hotel.name)===k),used=new Set(ccData().mv.map(x=>x.src).filter(Boolean)),pl=new Set(ccPlanned().map(p=>p.k)),rel=ds.filter(o=>pl.has('h'+o.d.id));
  return{paid:rel.length?rel.every(o=>used.has('h'+o.d.id)):!!paid,can:rel.some(o=>!used.has('h'+o.d.id)),dd:ds.length?ddmm(ds[0].i):'',days:ds.map(o=>o.i)}}
 function vRHotelRO(){if(!RO.docs||RO.docs.trip!==CUR){RO.docs={trip:CUR,list:null};roHotelLoad().catch(e=>{RO.docs={trip:CUR,list:[],err:e.message};render()})}
  const L=RO.docs.list;if(!L)return '<div class="card note">Preparo il riepilogo degli hotel…</div>';
@@ -3319,7 +3362,7 @@ function vRHotelRO(){if(!RO.docs||RO.docs.trip!==CUR){RO.docs={trip:CUR,list:nul
  const ti=ccTodayIdx();
  return (RO.msg?`<div class="msg ${RO.msg[0]}">${esc(RO.msg[1])}</div>`:'')+`<p class="note" style="margin:0 0 8px">Gli hotel già inseriti in Cassa Comune si chiudono da soli. Tocca il nome per aprire o chiudere.</p>`+L.map(({k,D,addr,tel,pag,paid},ROIX)=>{const il=String(D.intolLine||'').trim(),note=String(D.note||'').split('\n').filter(l=>l.trim()&&l.trim()!==il&&l.trim()!==HL.it.note).join('\n');
   const st=rhState(k,paid),op=OPEN['rh-'+k]??(ti>=0&&st.days.includes(ti));
-  return `<details class="card ro rohotel rhdet${st.paid?' paid':''}${ROIX%2?' dB':' dA'}" id="det-rh-${esc(k)}"${op?' open':''}><summary class="rhsum"><span class="rhd">${esc(st.dd)}</span><b class="rhn">${esc(D.hotel)}</b><span class="pill ${st.paid?'okp':'todo'}">${st.paid?'✓ pagato':'da pagare'}</span></summary><div class="rohead"><div>${addr||tel?`<div class="note">${esc([addr,tel].filter(Boolean).join(' · '))}</div>`:''}</div>
+  return `<details class="card ro rohotel rhdet${st.paid?' paid':''}${ROIX%2?' dB':' dA'}" id="det-rh-${esc(k)}"${op?' open':''}><summary class="rhsum"><span class="rhd">${esc(st.dd)}</span><b class="rhn">${esc(D.hotel)}</b><span class="pill ${st.paid?'okp':'todo'}">${st.paid?(st.corr?'✓ pagato al corrispondente':'✓ pagato'):(st.corr?'al corrispondente':'da pagare')}</span></summary><div class="rohead"><div>${addr||tel?`<div class="note">${esc([addr,tel].filter(Boolean).join(' · '))}</div>`:''}</div>
    <div style="display:flex;gap:6px;flex-wrap:wrap">${!st.paid&&st.can?`<button class="btn pri" data-a="rohins" data-k="${esc(k)}" type="button">Inserisci in cassa</button>`:''}<button class="btn" data-a="rohpdf" data-k="${esc(k)}" type="button"${dl&&!RO.busy?'':' disabled'}>${RO.busy===k?'Preparo…':'Apri PDF'}${pdfDot(pdfSt(hpdfGet(k,'it'),fpHotel(k))||'fresh',{mini:1})}</button></div></div>
    <div class="roinfo">${D.info.filter(x=>String(x[1]).trim()).map(x=>`<span><small>${esc(x[0])}</small><b>${esc(x[1])}</b></span>`).join('')}${pag?`<span><small>Pagamento</small><b>${esc(pag)}${pag==='Anticipato'?(paid?' · già pagato':' · da pagare'):''}</b></span>`:''}</div>
    <div class="tw"><table class="rotab"><thead><tr>${D.head.map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${D.rows.filter(r=>r.some(c=>String(c).trim())).map(r=>`<tr>${r.map((c,i)=>`<td${i===2?' class="m"':''}>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody>
@@ -5191,6 +5234,8 @@ document.addEventListener('click',async ev=>{
  if(a==='rohpdf'){roPdf('h',t.dataset.k);return}
  if(a==='ccmore'){CCALLD=!CCALLD;render();return}
  if(a==='exfilt'){const k=t.dataset.k,U=exUsedCats();if(!EXF)EXF=new Set(U);EXF.has(k)?EXF.delete(k):EXF.add(k);if(!EXF.size||U.every(c=>EXF.has(c)))EXF=null;const sy=window.scrollY,inm=t.tagName==='INPUT';render();if(inm){const m=document.querySelector('.exfiltm');if(m)m.open=true}window.scrollTo(0,sy);return}
+ if(a==='corradd'){corrData().rate.push({day:corrDayId(),cur:0,v:''});OPEN.corr=true;touch();corrBoxUpd();return}
+ if(a==='corrdel'){corrData().rate.splice(+t.dataset.i,1);touch();corrBoxUpd();updateCalc&&updateCalc();return}
  if(a==='ccnew'){CCED={j:-1,x:ccNewMv(t.dataset.t)};CCPICK=false;CCCLOSE=null;render();const f=document.querySelector('.ccsh input');if(f)f.focus({preventScroll:true});return}
  if(a==='ccedit'){const x=ccData().mv[+t.dataset.j];if(!x)return;CCED={j:+t.dataset.j,x:JSON.parse(JSON.stringify(x)),est0:x.est?x.v:null};CCPICK=false;CCCLOSE=null;const sy=window.scrollY;render();window.scrollTo(0,sy);return}
  if(a==='ccety'){if(!CCED)return;const o=CCED.x,cs=cassaCurs(),loc=cs.find(c=>c)||0;if(t.dataset.t===o.type)return;
@@ -5235,8 +5280,9 @@ document.addEventListener('click',async ev=>{
  if(a==='ccpk'){t.checked?CCSEL.add(t.dataset.k):CCSEL.delete(t.dataset.k);ccPkBtn();return}
  if(a==='ccpkno'){CCPICK=false;CCSEL.clear();CCRATA={};const sy=window.scrollY;render();window.scrollTo(0,sy);return}
  if(a==='ccpkok'){const C=ccData(),L=ccPlanned();let n=0;L.filter(p=>CCSEL.has(p.k)).forEach(p=>{const m={id:'c'+Date.now()+(n++),type:'sp',day:CCDAY!=='all'?CCDAY:p.day,t:p.t,cat:p.cat,v:String(p.v),cur:p.cur,by:'cassa',for:p.for,src:p.k};if(p.est)m.est=true;C.mv.push(m)});
+  L.filter(p=>p.g==='corr'&&num(CCRATA.corr)>0).forEach(p=>{const pd=corrPaid(),R=corrRates();C.mv.push({id:'c'+Date.now()+(n++),type:'sp',day:CCDAY!=='all'?CCDAY:p.day,t:`Corrispondente · rata ${pd.n+1}`,cat:'Corrispondente',v:String(num(CCRATA.corr)),cur:+(CCRATAC.corr??(R.length?R[0].cur:0)),by:'cassa',for:p.for,src:'corr'})});
   L.filter(p=>p.g==='rate'&&num(CCRATA[p.k])>0).forEach(p=>{const pd=ccRatePaid(p);C.mv.push({id:'c'+Date.now()+(n++),type:'sp',day:CCDAY!=='all'?CCDAY:p.day,t:`${p.t} · rata ${pd.n+1}`,cat:p.cat,v:String(num(CCRATA[p.k])),cur:p.cur,by:'cassa',for:p.for,src:p.k})});
-  CCPICK=false;CCSEL.clear();CCRATA={};CCMSG=n?`✓ ${n===1?'Aggiunta 1 voce':'Aggiunte '+n+' voci'} dal programma`:'';touch();const sy=window.scrollY;render();window.scrollTo(0,sy);return}
+  CCPICK=false;CCSEL.clear();CCRATA={};CCRATAC={};CCMSG=n?`✓ ${n===1?'Aggiunta 1 voce':'Aggiunte '+n+' voci'} dal programma`:'';touch();const sy=window.scrollY;render();window.scrollTo(0,sy);return}
  if(a==='mosec'){MOSEC=MOSEC===t.dataset.s?null:t.dataset.s;MOMSG='';render();return}
  if(a==='relgo'){relRun();return}
  if(a==='reltappe'){relTappeRun();return}
@@ -5386,6 +5432,8 @@ document.addEventListener('input',ev=>{
   b.al=[...new Set([...b.al,a.n,...a.al])].filter(x=>norm(x)!==norm(b.n));a.items.forEach(i=>{const o=b.items.find(x=>norm(x.n)===norm(i.n));if(o){o.cnt+=i.cnt;if(!o.pv&&i.pv)Object.assign(o,{pv:i.pv,pc:i.pc,per:i.per,py:i.py})}else b.items.push(i)});
   T.places=T.places.filter(x=>x!==a);STU.open[b.id]=true;touch();render();return}
  if(f==='cce'){ccEdInput(t);return}
+ if(f==='ccratac'){CCRATAC[t.dataset.k]=+t.value;return}
+ if(f==='corr'){const R=corrData().rate,r=R[+t.dataset.i];if(!r)return;const kk=t.dataset.k;r[kk]=kk==='v'?t.value:+t.value;touch();updateCalc&&updateCalc();const st=document.getElementById('corrst');if(st)st.innerHTML=corrStatus();return}
  if(f==='ccrata'){CCRATA[t.dataset.k]=t.value;ccPkBtn();return}
  if(f==='cccat'){CCCAT=t.value;const sy=window.scrollY;render();window.scrollTo(0,sy);return}
  if(f==='cctype'){CCTYPE=t.value;const sy=window.scrollY;render();window.scrollTo(0,sy);return}
@@ -5411,7 +5459,7 @@ document.addEventListener('input',ev=>{
  if(f==='inf'){const i=+t.dataset.i,x=t.dataset.x;if(!S.info){if(x==='sign')INFO.sign=t.value;return}if(i<0)S.info[x]=t.value;else if(S.info.sec[i])S.info.sec[i][x]=t.value}
  if(f==='st'&&S.story){const i=+t.dataset.i,x=t.dataset.x;if(i<0)S.story[x]=t.value;else if(S.story.days[i])S.story.days[i][x]=t.value}
  if(f==='e'&&k==='cat'&&t.value==='__new'){const e=S.exc.find(x=>x.id===+t.dataset.e);uiPrompt('Nome della nuova categoria:').then(v=>{const n=String(v||'').trim();if(e&&n){e.cat=addCat(n);touch()}const sy=window.scrollY;render();window.scrollTo(0,sy)});return}
- if(f==='e'){const e=S.exc.find(x=>x.id===+t.dataset.e);e[k]=(k==='cur'||k==='day')?+t.value:(k==='tlf'||k==='fac')?t.value==='1':t.value;if(k==='loc')e.locOk=true;if(k==='day'){delete e.loc;e.locOk=false}}
+ if(f==='e'){const e=S.exc.find(x=>x.id===+t.dataset.e);e[k]=(k==='cur'||k==='day')?+t.value:k==='tlf'?(t.value==='2'?'f':t.value==='1'):(k==='fac'||k==='corr')?t.value==='1':t.value;if(k==='corr')setTimeout(corrBoxUpd,0);if(k==='loc')e.locOk=true;if(k==='day'){delete e.loc;e.locOk=false}if(k==='fac')excFacSync(e)}
  updateCalc();touch()});
 // fisarmonica: aprendo una scheda si chiudono le altre aperte allo stesso livello (e quelle dentro di loro).
 // Le schede con id si ridisegnano dallo stato OPEN: così Safari non lascia schede «aperte ma vuote».

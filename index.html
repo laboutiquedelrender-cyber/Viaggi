@@ -1,6 +1,6 @@
 <!doctype html><html lang="it"><head><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Viaggio">
-<meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#1f6f5c"><meta name="robots" content="noindex,nofollow"><!-- v202611281601 -->
+<meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#1f6f5c"><meta name="robots" content="noindex,nofollow"><!-- v202612090128 -->
 <meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 .modet>summary{cursor:pointer;padding:2px 0}.modet[open]>summary{margin-bottom:6px}.relsec{margin:0 0 8px}.cdet.relsec>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:9px;background:var(--bg);transition:background .15s}.cdet.relsec>summary::-webkit-details-marker{display:none}.cdet.relsec>summary::before{content:'▸';color:var(--accent);font-size:12px;transition:transform .15s}.cdet.relsec[open]>summary::before{transform:rotate(90deg)}.cdet.relsec>summary b{color:var(--accent)}.cdet.relsec>summary .note{margin-left:auto;font-size:12px}.cdet.relsec>summary:hover{background:var(--card)}.cdet.relsec[open]>summary{border-bottom-left-radius:4px;border-bottom-right-radius:4px}.relsec>textarea{margin-top:6px}.reldg{margin:6px 0 6px}.reldg>summary{cursor:pointer}.reldg b{font-size:13px}.reldg>textarea{margin-top:6px}.reldg textarea,.moitem>textarea{width:100%;box-sizing:border-box}
 .uidlg{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:9999;padding:16px}.uidlg-b{background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:12px;padding:16px;max-width:420px;width:100%;box-sizing:border-box}.uidlg-b p{margin:0 0 12px;line-height:1.45}.uidlg-b input{width:100%;box-sizing:border-box;margin-bottom:12px}.uidlg-a{display:flex;justify-content:flex-end;gap:8px}
@@ -908,6 +908,9 @@ summary .sugbox h3,.sugbox>summary{cursor:pointer}.sugbox>summary h3{display:inl
 /* Corrispondente (2026-11-27) */
 .corrbox>summary{display:flex;align-items:center;gap:10px}.corrbox>summary h2{flex:1;margin:0}.corrsum{white-space:nowrap;text-align:right;line-height:1.15}.corrbox td small.cpp{display:block;font-size:12px;color:var(--muted);font-weight:400}.corrbox td{vertical-align:top;white-space:normal}.corrbox table{min-width:0!important;width:100%}.corrbox th{white-space:nowrap}.corrsum small{display:block;font-size:12px;font-weight:500;opacity:.8}
 .corrr{display:grid;grid-template-columns:1.3fr 1fr 1fr auto;gap:6px;margin-bottom:6px;align-items:center}.corrr select,.corrr input{width:100%;min-width:0}
+.exmv{display:inline-flex;gap:4px;align-self:flex-end}
+.exmv .btn{min-height:32px;min-width:34px;padding:0 6px;color:var(--muted)}
+.exmv .btn:disabled{opacity:.35}
 </style>
 
 <div class="toph">
@@ -930,7 +933,7 @@ summary .sugbox h3,.sugbox>summary{cursor:pointer}.sugbox>summary h3{display:inl
   <div class="tabs" role="tablist" id="tabs"></div>
 </div>
 <div id="syncbar" class="syncbar" hidden></div><main id="view"></main>
-<p class="appver" style="text-align:center;font-size:12px;color:var(--muted);margin:24px 0 12px">Versione da viaggio del 28/11/2026 16:01</p>
+<p class="appver" style="text-align:center;font-size:12px;color:var(--muted);margin:24px 0 12px">Versione da viaggio del 09/12/2026 01:28</p>
 
 <script>
 /* ---------- stato ---------- */
@@ -1049,11 +1052,13 @@ function loadScript(src){return libs[src]||(libs[src]=new Promise((ok,ko)=>{cons
 
 /* ---------- calcoli ---------- */
 const blank=v=>v===''||v==null||String(v).trim()==='';
-function hotelCalc(d){const h=d.hotel,r=rate(h.cur);if(!r)return{gr:0,pasti:0,ph:0,tot:0,eur:0};
- const tp=h.tipo||'Gruppo';const base=tp.startsWith('Gruppo')?num(h.imp):num(h.imp)*((tp==='Pax+TLF'&&tlfOn())||tp==='Pax+TLF!'?Math.max(0,P()-1):P());
- const ms=h.ms||{},stima=((h.c||ms.c?0:num(S.meals.c))+(h.p||ms.p?0:num(S.meals.p))+(h.d||ms.d?0:num(S.meals.d)))*r*P();
+// i pasti si pagano nella moneta locale del luogo dell'hotel, anche se l'hotel si paga in € (es. al corrispondente)
+function mealCur(d){const h=d.hotel,m=h.mcur;if(m!==undefined&&m!==null&&m!==''&&(+m===0||S.cur[+m-1]))return +m;if(+h.cur)return +h.cur;const L=cassaCurs().filter(c=>c);return L.length?L[0]:0}
+function hotelCalc(d){const h=d.hotel,r=rate(h.cur),mc=mealCur(d),rm=rate(mc);if(!r&&!rm)return{gr:0,pasti:0,ph:0,tot:0,eur:0,mc};
+ const tp=h.tipo||'Gruppo';const base=!r?0:tp.startsWith('Gruppo')?num(h.imp):num(h.imp)*((tp==='Pax+TLF'&&tlfOn())||tp==='Pax+TLF!'?Math.max(0,P()-1):P());
+ const ms=h.ms||{},stima=((h.c||ms.c?0:num(S.meals.c))+(h.p||ms.p?0:num(S.meals.p))+(h.d||ms.d?0:num(S.meals.d)))*(rm||0)*P();
  const ph=['c','p','d'].reduce((a,k)=>{if(h[k]!=='hp')return a;const m=(h.mp||{})[k]||{};return a+num(m.imp)*(m.tlf&&tlfOn()?Math.max(0,P()-1):P())},0);
- const pasti=stima+ph;return{gr:base,pasti,ph,tot:base+pasti,eur:(base+pasti)/r}}
+ const pasti=rm?stima+ph:0;return{gr:base,pasti,ph:rm?ph:0,mc,tot:base+pasti,eur:(r?base/r:0)+(rm?pasti/rm:0)}}
 const excFac=e=>!!e&&(e.fac!==undefined?!!e.fac:/\(facoltativ[oa]\)/i.test(e.prog||''));
 function excCalc(e){if(e&&(e.skip||excFac(e)))return{gr:0,pax:0,eur:0,paxeur:0};return excCalcRaw(e)}
 function facTot(){let eur=0,n=0;const by=[0,0,0,0,0];S.exc.filter(excFac).forEach(e=>{const c=excCalcRaw(e);n++;eur+=c.eur;by[e.cur]+=c.gr});return {eur,n,by}}
@@ -1071,7 +1076,7 @@ const brkList=()=>[['Hotel','hotel'],['Pasti non inclusi','pasti'],...exUsedCats
 function totals(){
  const rows=S.days.map(()=>({c:[0,0,0,0,0],eur:0}));
  const sum={hotel:[0,0,0,0,0],pasti:[0,0,0,0,0]},sumE={hotel:0,pasti:0};exUsedCats().forEach(c=>{sum['c:'+c]=[0,0,0,0,0];sumE['c:'+c]=0});
- S.days.forEach((d,i)=>{const h=d.hotel,c=hotelCalc(d);if(c.tot){const r=rate(h.cur),cg=h.pag==='Corrispondente'&&norm(h.name)?c.gr:0;rows[i].c[h.cur]+=c.tot-cg;rows[i].eur+=c.eur-(r?cg/r:0);sum.hotel[h.cur]+=c.gr;sum.pasti[h.cur]+=c.pasti;sumE.hotel+=c.gr/r;sumE.pasti+=c.pasti/r}});
+ S.days.forEach((d,i)=>{const h=d.hotel,c=hotelCalc(d);if(c.gr||c.pasti){const r=rate(h.cur),rm=rate(c.mc),cg=h.pag==='Corrispondente'&&norm(h.name)?c.gr:0;rows[i].c[h.cur]+=c.gr-cg;rows[i].c[c.mc]+=c.pasti;rows[i].eur+=c.eur-(r?cg/r:0);sum.hotel[h.cur]+=c.gr;sum.pasti[c.mc]+=c.pasti;sumE.hotel+=r?c.gr/r:0;sumE.pasti+=rm?c.pasti/rm:0}});
  S.exc.forEach(e=>{const i=dayIdx(e.day);const c=excCalc(e);if(i<0||!c.gr)return;if(!e.corr){rows[i].c[e.cur]+=c.gr;rows[i].eur+=c.eur}const k='c:'+excCat(e);sum[k][e.cur]+=c.gr;sumE[k]+=c.eur});
  corrPlan().forEach(p=>{const i=dayIdx(p.day),r=rate(p.cur);if(i<0)return;rows[i].c[p.cur]+=p.v;rows[i].eur+=r?p.v/r:0});
  const tc=[0,1,2,3,4].map(c=>rows.reduce((a,r)=>a+r.c[c],0));const te=rows.reduce((a,r)=>a+r.eur,0);
@@ -1143,7 +1148,7 @@ function vItin(){
  return vParams()+flCheckCard()+`
 
   ${chips}${days}<div style="margin:0 0 14px"><button class="btn pri" data-a="addday" data-d="end" type="button">+ Giorno in fondo</button></div>`}
-const H_SHARED=new Set(['name','cur','tipo','addr','tel','camere','pag','cont','canc','paid']);
+const H_SHARED=new Set(['name','cur','mcur','tipo','addr','tel','camere','pag','cont','canc','paid']);
 function hotelGroups(){const gs=[];S.days.forEach((d,i)=>{const g=gs[gs.length-1],nm=norm(d.hotel.name);
  if(g&&nm&&!d.hotel.sep&&norm(S.days[g[g.length-1]].hotel.name)===nm)g.push(i);else gs.push([i])});return gs}
 function vHotel(){const hc={};let ci=0;const hg={};hotelGroups().forEach((g,gi)=>{g.forEach(j=>hg[S.days[j].id]='g'+gi);if(g.length>1){const c=GCOL[ci++%GCOL.length];g.forEach(j=>hc[S.days[j].id]=c)}});const chips=dayChips(hc,hg);
@@ -1170,6 +1175,7 @@ function vHotel(){const hc={};let ci=0;const hg={};hotelGroups().forEach((g,gi)=
   <section class="hsec hs-meal"><h3>Pasti</h3>
    ${g.map(j=>{const x=S.days[j];return `<div class="hf meals">${multi?`<span class="note hdate">${esc(dateShort(j))}</span>`:''}
     ${[['c','Colazione'],['p','Pranzo'],['d','Cena']].map(([k,l])=>mealBtn(x,k,l,j,'hh')).join('')}</div>${hpFields(x)}`}).join('')}
+   <div class="hf"><label class="w-m" title="I pasti si pagano sul posto, nella moneta del luogo dell'hotel">Pasti pagati in<select id="h-mcur-${d.id}" ${sh('mcur')}>${curOpts(mealCur(d))}</select></label></div>
    ${intolHtml()}
   </section>
   </div>
@@ -1198,12 +1204,12 @@ const mealSt=v=>v===true?'inc':v==='no'?'no':v==='hp'?'hp':'calc';
 const MEAL_LBL={calc:'€ da calcolare',inc:'✓ Incluso',hp:'⌂ Prezzo hotel',no:'⊘ Non si mangia'};
 const MEAL_NEXT={calc:true,inc:'hp',hp:'no',no:false};
 function mealBtn(d,k,label,i,pre){const s=mealSt(d.hotel[k]),nm=label||({c:'Colazione',p:'Pranzo',d:'Cena'})[k];
- const m=s==='hp'?((d.hotel.mp||{})[k]||{}):null,extra=m&&!blank(m.imp)?` · ${fmt(num(m.imp),0)} ${curName(d.hotel.cur)}${m.tlf?' +TLF':''}`:'';
+ const m=s==='hp'?((d.hotel.mp||{})[k]||{}):null,extra=m&&!blank(m.imp)?` · ${fmt(num(m.imp),0)} ${curName(mealCur(d))}${m.tlf?' +TLF':''}`:'';
  const shown={calc:'',inc:'<span class="sym">✓</span>',hp:'⌂ Prezzo hotel',no:'<span class="sym">⊘</span>'}[s];
  return `<button class="meal ${s}" id="${pre}-${k}-${d.id}" data-a="meal" data-d="${d.id}" data-k="${k}" type="button" title="${MEAL_LBL[s]}" aria-label="${nm} giorno ${i+1}: ${MEAL_LBL[s]}. Clic per cambiare">${label?`<span class="mn">${label}</span>`:''}${shown}${esc(extra)}</button>`}
 function hpFields(d){const h=d.hotel,ks=['c','p','d'].filter(k=>h[k]==='hp');if(!ks.length)return'';
- return `<div class="hrow"><div class="note" style="margin-bottom:6px">Pasti a prezzo dell'hotel, in ${esc(curName(h.cur))} a persona</div><div class="hf" style="margin-top:0">${ks.map(k=>{const m=(h.mp||{})[k]||{},nm=({c:'Colazione',p:'Pranzo',d:'Cena'})[k];
-  return `<label class="w-m">${nm} a pers. (${esc(curName(h.cur))})<input id="hmp-imp-${k}-${d.id}" data-f="hmp" data-d="${d.id}" data-k="${k}" data-x="imp" type="number" step="any" min="0" value="${esc(m.imp??'')}"></label>
+ return `<div class="hrow"><div class="note" style="margin-bottom:6px">Pasti a prezzo dell'hotel, in ${esc(curName(mealCur(d)))} a persona</div><div class="hf" style="margin-top:0">${ks.map(k=>{const m=(h.mp||{})[k]||{},nm=({c:'Colazione',p:'Pranzo',d:'Cena'})[k];
+  return `<label class="w-m">${nm} a pers. (${esc(curName(mealCur(d)))})<input id="hmp-imp-${k}-${d.id}" data-f="hmp" data-d="${d.id}" data-k="${k}" data-x="imp" type="number" step="any" min="0" value="${esc(m.imp??'')}"></label>
   <label class="w-xs">TLF<select id="hmp-tlf-${k}-${d.id}" data-f="hmp" data-d="${d.id}" data-k="${k}" data-x="tlf"><option value="0"${!m.tlf?' selected':''}>No</option><option value="1"${m.tlf?' selected':''}>Sì</option></select></label>`}).join('')}</div></div>`}
 const MEALN={c:'Colazione',p:'Pranzo',d:'Cena'};
 const linkedHotel=e=>e.hd!=null&&dayIdx(e.hd)>=0?S.days[dayIdx(e.hd)]:null;
@@ -1376,7 +1382,7 @@ const cassa=()=>S.cassa||(S.cassa={racc:{},sp:[]});
 const cassaCurs=()=>[...[1,2,3,4].filter(c=>S.cur[c-1]&&String(S.cur[c-1].name||'').trim()&&!/^Valuta \d$/.test(S.cur[c-1].name)),0];
 function plannedOfDay(i){const d=S.days[i],h=d.hotel,c=hotelCalc(d),out=[];
  if(norm(h.name)&&c.gr)out.push({k:'h'+d.id,t:'Hotel '+h.name,cat:'Hotel',cur:h.cur,v:Math.round(c.gr)});
- if(c.ph)out.push({k:'m'+d.id,t:'Pasti in hotel '+h.name,cat:'Pasti',cur:h.cur,v:Math.round(c.ph)});
+ if(c.ph)out.push({k:'m'+d.id,t:'Pasti in hotel '+h.name,cat:'Pasti',cur:c.mc,v:Math.round(c.ph)});
  S.exc.filter(e=>e.day===d.id).forEach(e=>{const ce=excCalc(e);if(ce.gr)out.push({k:'e'+e.id,t:e.prog||'Escursione',cat:'Escursioni',cur:e.cur,v:Math.round(ce.gr)})});return out}
 
 /* ---------- confronto prezzi con le relazioni ---------- */
@@ -1441,7 +1447,7 @@ function vRHotel(){const map=new Map();
   if(!map.has(key))map.set(key,{name:h.name.trim(),days:[],rows:[],tot:[0,0,0,0,0],h});const g=map.get(key);g.days.push(i);const c=hotelCalc(d);
   if(!blank(h.imp)){g.rows.push({lbl:`Notte del ${dateShort(i)} (giorno ${i+1})`,cur:h.cur,v:c.gr});g.tot[h.cur]+=c.gr}
   ['c','p','d'].forEach(k=>{if(h[k]!=='hp')return;const m=(h.mp||{})[k]||{},v=num(m.imp)*(m.tlf&&tlfOn()?Math.max(0,P()-1):P());
-   g.rows.push({lbl:`${MEALN[k]} a prezzo hotel, giorno ${i+1}${m.tlf?' · TLF':''}`,cur:h.cur,v});g.tot[h.cur]+=v});
+   const mc=mealCur(d);g.rows.push({lbl:`${MEALN[k]} a prezzo hotel, giorno ${i+1}${m.tlf?' · TLF':''}`,cur:mc,v});g.tot[mc]+=v});
   S.exc.filter(e=>e.hd===d.id).forEach(e=>{const ce=excCalc(e);g.rows.push({lbl:`${e.prog||'Escursione'} (giorno ${dayIdx(e.day)+1})${e.tlf&&e.tipo==='pax'?' · TLF':''}`,cur:e.cur,v:ce.gr,ex:true});g.tot[e.cur]+=ce.gr})});
  const list=[...map.values()].filter(g=>g.rows.length);
  if(!list.length)return `<div class="card note">Nessun hotel con importi. Compila la scheda Hotel e collega le escursioni pagate agli hotel.</div>`;
@@ -1458,13 +1464,13 @@ function vRHotel(){const map=new Map();
    ${g.rows.map(r=>{const re=rate(r.cur)?r.v/rate(r.cur):0;return `<tr><td style="white-space:normal">${r.ex?'<span class="pill">escursione</span> ':''}${esc(r.lbl)}</td><td class="m">${fmt(r.v,0)} ${esc(curName(r.cur))}</td><td class="m">${fmt(re,0)}</td><td class="m">${fmt(re/P(),2)}</td></tr>`}).join('')}
    <tr class="tot"><td>Totale</td><td class="m" style="white-space:normal">${totLine(g.tot)}</td><td class="m">${fmt(te,0)}</td><td class="m">${fmt(te/P(),2)}</td></tr></tbody></table></div></div>`}).join('')}
 function vPasti(){
- const T=S.days.map(d=>hotelCalc(d));const tot=T.reduce((a,c,i)=>a+(c.pasti/(rate(S.days[i].hotel.cur)||1)),0);
- return `<div class="card"><h2>Costi indicativi a persona</h2><p class="note" style="margin:0 0 10px">Stime in € per i pasti che l'hotel non comprende. Vengono convertite nella valuta dell'hotel di quel giorno.</p><div class="grid">
+ const T=S.days.map(d=>hotelCalc(d));const tot=T.reduce((a,c)=>a+(rate(c.mc)?c.pasti/rate(c.mc):0),0);
+ return `<div class="card"><h2>Costi indicativi a persona</h2><p class="note" style="margin:0 0 10px">Stime in € per i pasti che l'hotel non comprende. Vengono convertite nella moneta locale del luogo dell'hotel di quel giorno (si paga lì), anche se l'hotel lo paghi in euro.</p><div class="grid">
   <label>Colazione (€)<input id="m-c" data-f="m" data-k="c" type="number" step="any" min="0" value="${esc(S.meals.c)}"></label>
   <label>Pranzo (€)<input id="m-p" data-f="m" data-k="p" type="number" step="any" min="0" value="${esc(S.meals.p)}"></label>
   <label>Cena (€)<input id="m-d" data-f="m" data-k="d" type="number" step="any" min="0" value="${esc(S.meals.d)}"></label>
   <label>Totale pasti viaggio<span class="calc" id="ptot">${fmt(tot,0)} € · ${fmt(tot/P(),0)} € a pers.</span></label></div></div>
- <div class="card pastic"><h2>Pasti per giorno</h2><p class="note" style="margin:0 0 10px">Clicca sulla casella per cambiare stato: <b>vuota</b> si stima con i costi indicativi, <b>✓</b> incluso nell'hotel, <b>⌂ Prezzo hotel</b> se l'hotel fa un prezzo per quel pasto (lo inserisci nella scheda Hotel, nella valuta dell'hotel), <b>⊘</b> non si mangia, per i pasti che non fate (per esempio in volo).<br>Ogni riga segue la notte in hotel: la colazione è quella del mattino dopo, pranzo e cena sono del giorno stesso.</p><div class="tw"><table>
+ <div class="card pastic"><h2>Pasti per giorno</h2><p class="note" style="margin:0 0 10px">Clicca sulla casella per cambiare stato: <b>vuota</b> si stima con i costi indicativi, <b>✓</b> incluso nell'hotel, <b>⌂ Prezzo hotel</b> se l'hotel fa un prezzo per quel pasto (lo inserisci nella scheda Hotel, in moneta locale), <b>⊘</b> non si mangia, per i pasti che non fate (per esempio in volo).<br>Ogni riga segue la notte in hotel: la colazione è quella del mattino dopo, pranzo e cena sono del giorno stesso.</p><div class="tw"><table>
   <thead><tr><th>Giorno</th><th style="text-align:left">Notte · Hotel</th><th style="text-align:center">Colazione<br><span style="font-weight:400">del giorno dopo</span></th><th style="text-align:center">Pranzo</th><th style="text-align:center">Cena</th><th>Stima gruppo</th><th>In €</th><th>A persona €</th></tr></thead><tbody>
   ${S.days.map((d,i)=>{const h=d.hotel;return `<tr><td>${i+1} · ${esc(dateShort(i))}</td><td style="text-align:left;white-space:normal;min-width:140px">${esc(notte(d)||'—')}${h.name?` · <span class="note">${esc(h.name)}</span>`:''}</td>
    ${['c','p','d'].map(k=>`<td style="text-align:center">${mealBtn(d,k,'',i,'pm')}</td>`).join('')}
@@ -1502,8 +1508,12 @@ function excRow(e){return `<div class="exrow" id="ex-${e.id}">
   <table class="mini"><thead><tr><th></th><th id="eh${e.id}">${esc(curName(e.cur))}</th><th>€</th></tr></thead>
    <tbody><tr><td>Gruppo</td><td class="m" id="eg${e.id}"></td><td class="m" id="ee${e.id}"></td></tr>
    <tr><td>A persona</td><td class="m" id="ep${e.id}"></td><td class="m" id="epe${e.id}"></td></tr></tbody></table>
-  <button class="btn del" data-a="delexc" data-e="${e.id}" type="button" aria-label="Elimina escursione ${esc(e.prog)}">Elimina</button></div></div>`}
+  ${excMv(e)}<button class="btn del" data-a="delexc" data-e="${e.id}" type="button" aria-label="Elimina escursione ${esc(e.prog)}">Elimina</button></div></div>`}
 const exOn=c=>!EXF||EXF.has(c);
+// frecce per spostare un'escursione su o giù nello stesso giorno
+function excSib(e){return S.exc.filter(x=>x.day===e.day&&exOn(excCat(x)))}
+function excMv(e){const L=excSib(e),k=L.indexOf(e);if(L.length<2)return '';const b=(dir,sym,lbl,ok)=>`<button class="btn mv" data-a="mvexc" data-e="${e.id}" data-dir="${dir}" type="button" aria-label="${lbl} ${esc(e.prog||'')}" title="${lbl}"${ok?'':' disabled'}>${sym}</button>`;
+ return `<span class="exmv">${b(-1,'↑','Sposta su',k>0)}${b(1,'↓','Sposta giù',k<L.length-1)}</span>`}
 function exFilterBar(){const U=exUsedCats();if(U.length<2)return '';const cnt=k=>S.exc.filter(e=>excCat(e)===k).length,all=!EXF;
  return `<div class="exfilt"><span class="note exfl">Mostra</span>${U.map(k=>`<button class="chip${exOn(k)?' on':''}" data-a="exfilt" data-k="${esc(k)}" type="button">${esc(k)} <small>${cnt(k)}</small></button>`).join('')}</div>
   <details class="exfiltm"><summary class="btn">Categorie: ${all?'tutte':esc(U.filter(exOn).join(', '))} ▾</summary><div class="exfmenu">${U.map(k=>`<label class="ccpk"><input type="checkbox" data-a="exfilt" data-k="${esc(k)}"${exOn(k)?' checked':''}><span><b>${esc(k)}</b><small>${cnt(k)} voci</small></span></label>`).join('')}</div></details>`}
@@ -1790,7 +1800,7 @@ async function makePDF(){await loadScript(LIB.jspdf);await loadScript(LIB.autota
  doc.autoTable({...st,startY:18,head:[['G','Data','Tappe','Mezzi','Km','Tempo','Descrizione','Notte']],body:irows,columnStyles:{2:{cellWidth:60},4:{halign:'right'},6:{cellWidth:80}}});
  doc.addPage();doc.setFontSize(12);doc.text('Hotel',12,14);
  doc.autoTable({...st,startY:18,head:[['G','Data','Tappe','Hotel','Tipo','Importo','Totale gruppo','In €','Pasti inclusi','Stima pasti €']],
-  body:S.days.map((d,i)=>{const h=d.hotel,c=hotelCalc(d),r=rate(h.cur),hs=!blank(h.imp);return[i+1,dateShort(i),tappeDay(d),h.name||'—',h.tipo,hs?`${fmt(num(h.imp),2)} ${curName(h.cur)}`:'',hs?`${fmt(c.gr,0)} ${curName(h.cur)}`:'',hs&&r?fmt(c.gr/r,0):'',['c','p','d'].filter(k=>h[k]).map(k=>({c:'Col',p:'Pra',d:'Cena'}[k])+(h[k]==='no'?' (no)':h[k]==='hp'?' (prezzo hotel)':'')).join(' ')||'nessuno',r&&c.pasti?fmt(c.pasti/r,0):'']}),
+  body:S.days.map((d,i)=>{const h=d.hotel,c=hotelCalc(d),r=rate(h.cur),hs=!blank(h.imp);return[i+1,dateShort(i),tappeDay(d),h.name||'—',h.tipo,hs?`${fmt(num(h.imp),2)} ${curName(h.cur)}`:'',hs?`${fmt(c.gr,0)} ${curName(h.cur)}`:'',hs&&r?fmt(c.gr/r,0):'',['c','p','d'].filter(k=>h[k]).map(k=>({c:'Col',p:'Pra',d:'Cena'}[k])+(h[k]==='no'?' (no)':h[k]==='hp'?' (prezzo hotel)':'')).join(' ')||'nessuno',rate(c.mc)&&c.pasti?fmt(c.pasti/rate(c.mc),0):'']}),
   columnStyles:{2:{cellWidth:62},5:{halign:'right'},6:{halign:'right'},7:{halign:'right'},9:{halign:'right'}}});
  {const y=doc.lastAutoTable.finalY+8;doc.setFontSize(12);doc.text('Dettagli hotel',12,y);
   doc.autoTable({...st,startY:y+4,head:[['G','Hotel','Indirizzo','Telefono','Camere','Pagamento','Contatto','Canc. gratuita']],
@@ -2507,13 +2517,13 @@ async function makeExportPDF(){await loadScript(LIB.jspdf);await loadScript(LIB.
  if(has('hotel')||has('hcost')){title('Hotel');const body=hotelGroups().map(g=>{const d=S.days[g[0]],h=d.hotel,ci=cancInfo(h);
    const r=[g.length>1?`${g[0]+1}–${g[g.length-1]+1}`:String(g[0]+1),g.length>1?`${dateYY(g[0])}\n${dateYY(g[g.length-1])}`:dateYY(g[0]),`${h.name||'—'}${h.addr?'\n'+h.addr:''}${h.tel?'\nTel. '+h.tel:''}`,notte(d)||'',
     g.map(j=>['c','p','d'].map(k=>({c:'Col',p:'Pra',d:'Cena'})[k]+':'+({inc:'✓',no:'no',hp:'hotel',calc:'—'})[mealSt(S.days[j].hotel[k])].replace('✓','incl.')).join(' ')).join('\n')];
-   if(has('hcost')){let v=0;g.forEach(j=>{const c=hotelCalc(S.days[j]);v+=c.gr+c.ph});r.push(cur2(v,h.cur),rate(h.cur)?fmt(eur(v,h.cur),0)+' €':'',rate(h.cur)?fmt(eur(v,h.cur)/P(),2)+' €':'',[h.pag,h.cont,ci?'Canc. '+ci.ds:''].filter(Boolean).join('\n'))}
+   if(has('hcost')){const tv=[0,0,0,0,0];g.forEach(j=>{const c=hotelCalc(S.days[j]);tv[h.cur]+=c.gr;tv[c.mc]+=c.ph});const ve=tv.reduce((a,v,c)=>a+(v&&rate(c)?eur(v,c):0),0),ok=tv.every((v,c)=>!v||rate(c));r.push(tv.map((v,c)=>v?cur2(v,c):'').filter(Boolean).join(' + ')||cur2(0,h.cur),ok?fmt(ve,0)+' €':'',ok?fmt(ve/P(),2)+' €':'',[h.pag,h.cont,ci?'Canc. '+ci.ds:''].filter(Boolean).join('\n'))}
    return r});
   const head=['G','Date','Hotel','Notte a','Pasti'];if(has('hcost'))head.push('Totale','In €','A pers. €','Prenotazione');
   table(head,body,{long:[2,4,8]})}
  if(has('pasti')){title('Pasti','Colazione = del mattino dopo · incl. = compresa nell\'hotel · no = non si mangia · — = stimata');
   const m=k=>({c:num(S.meals.c),p:num(S.meals.p),d:num(S.meals.d)})[k];
-  table(['G','Data','Hotel','Colazione','Pranzo','Cena','Stima gruppo €'],S.days.map((d,i)=>{const c=hotelCalc(d),r=rate(d.hotel.cur);return [i+1,dateYY(i),d.hotel.name||'—',...['c','p','d'].map(k=>{const s=mealSt(d.hotel[k]);return s==='inc'?'inclusa':s==='no'?'non si mangia':s==='hp'?'prezzo hotel':`stima ${fmt(m(k),0)} €`}),r&&c.pasti?fmt(c.pasti/r,0):''];}),{long:[2],columnStyles:{6:{halign:'right'}}})}
+  table(['G','Data','Hotel','Colazione','Pranzo','Cena','Stima gruppo €'],S.days.map((d,i)=>{const c=hotelCalc(d),r=rate(d.hotel.cur);return [i+1,dateYY(i),d.hotel.name||'—',...['c','p','d'].map(k=>{const s=mealSt(d.hotel[k]);return s==='inc'?'inclusa':s==='no'?'non si mangia':s==='hp'?'prezzo hotel':`stima ${fmt(m(k),0)} €`}),rate(c.mc)&&c.pasti?fmt(c.pasti/rate(c.mc),0):''];}),{long:[2],columnStyles:{6:{halign:'right'}}})}
  if(has('exc')||has('excost')){title('Escursioni');const list=S.exc.slice().sort((a,b)=>dayIdx(a.day)-dayIdx(b.day));
   const head=['G','Data','Programma'];if(has('excost'))head.push('Tipo','TLF','Gruppo','A persona','Gruppo €','A pers. €','Pagata a');
   table(head,list.map(e=>{const i=dayIdx(e.day),c=excCalc(e),r=[i+1,dateYY(i),e.prog||'—'];if(has('excost')){const lh=linkedHotel(e);r.push(e.tipo==='pax'?'a persona':'gruppo',e.tlf?'sì':'',blank(e.imp)?'':(c.gr?cur2(c.gr,e.cur):'gratis'),blank(e.imp)?'':cur2(c.pax,e.cur),blank(e.imp)?'':fmt(c.eur,0),blank(e.imp)?'':fmt(c.paxeur,2),lh?lh.hotel.name:'')}return r}),{long:[2,9],shade:list.map(e=>dayIdx(e.day))})}
@@ -2532,7 +2542,7 @@ async function makeExportPDF(){await loadScript(LIB.jspdf);await loadScript(LIB.
    didParseCell:dd=>{if(dd.section==='body'&&dd.row.index===body.length-1)dd.cell.styles.fontStyle='bold';if(dd.section==='head'&&dd.row.index===1&&dd.column.index>=nc)dd.cell.styles.fillColor=[150,150,150]}})}
  if(has('rhotel')){title('Da pagare agli hotel');const body=[];
   hotelGroups().forEach(g=>{const d=S.days[g[0]],h=d.hotel;if(!h.name.trim())return;let tot=[0,0,0,0,0];const items=[];
-   g.forEach(j=>{const x=S.days[j],c=hotelCalc(x);if(!blank(x.hotel.imp)){items.push('Notte '+dateYY(j));tot[x.hotel.cur]+=c.gr}if(c.ph){items.push('Pasti in hotel '+dateYY(j));tot[x.hotel.cur]+=c.ph}});
+   g.forEach(j=>{const x=S.days[j],c=hotelCalc(x);if(!blank(x.hotel.imp)){items.push('Notte '+dateYY(j));tot[x.hotel.cur]+=c.gr}if(c.ph){items.push('Pasti in hotel '+dateYY(j));tot[c.mc]+=c.ph}});
    S.exc.filter(e=>g.map(j=>S.days[j].id).includes(e.hd)).forEach(e=>{const c=excCalc(e);items.push('Escursione: '+(e.prog||''));tot[e.cur]+=c.gr});
    if(!items.length)return;const te=tot.reduce((a,v,c)=>a+eur(v,c),0);body.push([h.name,items.join('\n'),[0,1,2,3,4].filter(c=>tot[c]).map(c=>cur2(tot[c],c)).join('\n'),fmt(te,0)+' €',fmt(te/P(),2)+' €',[h.pag,h.cont].filter(Boolean).join(' · ')])});
   table(['Hotel','Voci','Importo','In €','A persona','Pagamento'],body,{long:[0,1,5]})}
@@ -2618,15 +2628,16 @@ function updateCalc(){
   const c=hotelCalc(d),hs=!blank(d.hotel.imp),cn=curName(d.hotel.cur),r=rate(d.hotel.cur)||0;
   const ci=cancInfo(d.hotel);set('hcs'+d.id,ci?ci.txt:'');
   const hm=document.getElementById('hm'+d.id);if(hm){const q=[d.hotel.name,notte(d)].filter(x=>x&&x.trim()).join(' ');hm.href=q?'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q):'https://www.google.com/maps';hm.title=q?'Cerca: '+q:'Scrivi prima il nome dell\'hotel'}
-  const hv=c.gr+c.ph,hs2=hs||c.ph>0;set('htl'+d.id,c.ph>0?'Totale gruppo (hotel + pasti in hotel)':'Totale gruppo');
-  set('ht'+d.id,hs2?`${fmt(hv,0)} ${cn}`:'—');set('he'+d.id,hs2&&r?`${fmt(hv/r,0)} €`:'—');set('hx'+d.id,hs2?`${fmt(hv/P(),0)} ${cn}`:'—');set('hxe'+d.id,hs2&&r?`${fmt(hv/r/P(),2)} €`:'—');
-  set('hpg'+d.id,`${fmt(c.ph,0)} ${cn}`+(r?` · ${fmt(c.ph/r,0)} €`:''));set('hpp'+d.id,`${fmt(c.ph/P(),0)} ${cn}`+(r?` · ${fmt(c.ph/r/P(),2)} €`:''));
-  const all=['c','p','d'].every(k=>d.hotel[k]===true||d.hotel[k]==='no');set('pm'+d.id,all?'nessun costo':`${fmt(c.pasti,0)} ${cn}`);set('pe'+d.id,all||!r?'':fmt(c.pasti/r,0));set('px'+d.id,all||!r?'':fmt(c.pasti/r/P(),0))});
+  const mn=curName(c.mc),rm=rate(c.mc)||0,same=c.mc===+d.hotel.cur,hs2=hs||c.ph>0,ph1=same?c.ph:0,hv=c.gr+ph1,hve=(r?c.gr/r:0)+(rm?c.ph/rm:0);
+  set('htl'+d.id,c.ph>0?'Totale gruppo (hotel + pasti in hotel)':'Totale gruppo');
+  set('ht'+d.id,hs2?`${fmt(hv,0)} ${cn}`+(c.ph>0&&!same?` + ${fmt(c.ph,0)} ${mn}`:''):'—');set('he'+d.id,hs2&&(r||rm)?`${fmt(hve,0)} €`:'—');set('hx'+d.id,hs2?`${fmt(hv/P(),0)} ${cn}`+(c.ph>0&&!same?` + ${fmt(c.ph/P(),0)} ${mn}`:''):'—');set('hxe'+d.id,hs2&&(r||rm)?`${fmt(hve/P(),2)} €`:'—');
+  set('hpg'+d.id,`${fmt(c.ph,0)} ${mn}`+(rm?` · ${fmt(c.ph/rm,0)} €`:''));set('hpp'+d.id,`${fmt(c.ph/P(),0)} ${mn}`+(rm?` · ${fmt(c.ph/rm/P(),2)} €`:''));
+  const all=['c','p','d'].every(k=>d.hotel[k]===true||d.hotel[k]==='no');set('pm'+d.id,all?'nessun costo':`${fmt(c.pasti,0)} ${mn}`);set('pe'+d.id,all||!rm?'':fmt(c.pasti/rm,0));set('px'+d.id,all||!rm?'':fmt(c.pasti/rm/P(),0))});
  if(document.getElementById('htl'+S.days[0].id)||tab==='hotel')hotelGroups().forEach(g=>{if(g.length<2)return;const d=S.days[g[0]],cn=curName(d.hotel.cur),r=rate(d.hotel.cur)||0;
-  let hv=0,ph=0,any=false;g.forEach(j=>{const x=S.days[j],c=hotelCalc(x);hv+=c.gr+c.ph;ph+=c.ph;if(!blank(x.hotel.imp)||c.ph>0)any=true});
+  let hv=0,ph=0,po=0,he=0,any=false;const mc=mealCur(d),mn=curName(mc),rm=rate(mc)||0;g.forEach(j=>{const x=S.days[j],c=hotelCalc(x);if(c.mc===+d.hotel.cur)hv+=c.gr+c.ph;else{hv+=c.gr;po+=c.ph}ph+=c.ph;he+=(r?c.gr/r:0)+(rate(c.mc)?c.ph/rate(c.mc):0);if(!blank(x.hotel.imp)||c.ph>0)any=true});
   set('htl'+d.id,`Totale soggiorno (${g.length} notti${ph>0?', hotel + pasti in hotel':''})`);
-  set('ht'+d.id,any?`${fmt(hv,0)} ${cn}`:'—');set('he'+d.id,any&&r?`${fmt(hv/r,0)} €`:'—');set('hx'+d.id,any?`${fmt(hv/P(),0)} ${cn}`:'—');set('hxe'+d.id,any&&r?`${fmt(hv/r/P(),2)} €`:'—')});
- const pt=document.getElementById('ptot');if(pt){const t=S.days.reduce((a,d)=>{const r=rate(d.hotel.cur);return a+(r?hotelCalc(d).pasti/r:0)},0);pt.textContent=`${fmt(t,0)} € · ${fmt(t/P(),0)} € a pers.`}
+  set('ht'+d.id,any?`${fmt(hv,0)} ${cn}`+(po?` + ${fmt(po,0)} ${mn}`:''):'—');set('he'+d.id,any&&(r||rm)?`${fmt(he,0)} €`:'—');set('hx'+d.id,any?`${fmt(hv/P(),0)} ${cn}`+(po?` + ${fmt(po/P(),0)} ${mn}`:''):'—');set('hxe'+d.id,any&&(r||rm)?`${fmt(he/P(),2)} €`:'—')});
+ const pt=document.getElementById('ptot');if(pt){const t=S.days.reduce((a,d)=>{const c=hotelCalc(d),r=rate(c.mc);return a+(r?c.pasti/r:0)},0);pt.textContent=`${fmt(t,0)} € · ${fmt(t/P(),0)} € a pers.`}
  S.exc.forEach(e=>{const c=excCalcRaw(e),n=curName(e.cur);const i=dayIdx(e.day);const es=!blank(e.imp);
   set('et'+e.id,i>=0?tappeDay(S.days[i])||'—':'—');
   set('eh'+e.id,n);set('eg'+e.id,es?(c.gr?fmt(c.gr,0):'gratis'):'—');set('ep'+e.id,es?fmt(c.pax,0):'—');set('ee'+e.id,es?fmt(c.eur,0):'—');set('epe'+e.id,es?fmt(c.paxeur,2):'—')});
@@ -3077,8 +3088,8 @@ const ccIsRate=t=>/benzin|carburant|gasolio|diesel|fuel/i.test(String(t||''));
 function ccPlanned(){const all=ccAllIds(),out=[];
  S.days.forEach((d,i)=>{const h=d.hotel,c=hotelCalc(d),r=rate(h.cur);
   if(norm(h.name)&&c.gr&&h.pag!=='Corrispondente')out.push({k:'h'+d.id,g:'hotel',day:d.id,t:'Hotel '+h.name,cat:'Hotel',cur:+h.cur,v:Math.round(c.gr),for:all});
-  if(c.ph)out.push({k:'m'+d.id,g:'pasti',day:d.id,t:'Pasti in hotel '+h.name,cat:'Pasto',cur:+h.cur,v:Math.round(c.ph),for:all});
-  if(r)[['c','Colazione'],['p','Pranzo'],['d','Cena']].forEach(([k,n])=>{const v=h[k]?0:num(S.meals[k])*r*P();if(v)out.push({k:'s'+k+d.id,g:'pasti',m:k,skip:!!(h.ms&&h.ms[k]),day:d.id,t:n,cat:'Pasto',cur:+h.cur,v:Math.round(v),for:all,est:true})});
+  if(c.ph)out.push({k:'m'+d.id,g:'pasti',day:d.id,t:'Pasti in hotel '+h.name,cat:'Pasto',cur:c.mc,v:Math.round(c.ph),for:all});
+  {const rm=rate(c.mc);if(rm)[['c','Colazione'],['p','Pranzo'],['d','Cena']].forEach(([k,n])=>{const v=h[k]?0:num(S.meals[k])*rm*P();if(v)out.push({k:'s'+k+d.id,g:'pasti',m:k,skip:!!(h.ms&&h.ms[k]),day:d.id,t:n,cat:'Pasto',cur:c.mc,v:Math.round(v),for:all,est:true})})}
   S.exc.filter(e=>e.day===d.id&&!e.corr).forEach(e=>{const ce=excCalcRaw(e);if(ce.gr)out.push({k:'e'+e.id,e:e.id,g:ccIsRate(e.prog)?'rate':'exc',skip:!!e.skip,day:d.id,t:e.prog||'Escursione',cat:excCat(e),cur:+e.cur,v:Math.round(ce.gr),for:all})})});
  const ct=corrTotEur();if(ct>0.5){const R=corrRates();out.push({k:'corr',g:'corr',day:R.length?R[0].day:corrDayId(),t:'Corrispondente',cat:'Corrispondente',cur:0,v:Math.round(ct),n:corrItems().length,for:all})}
  return out}
@@ -5382,7 +5393,8 @@ document.addEventListener('click',async ev=>{
   S.exc.push({id:nidv,day,prog:'',cur:1,tlf:false,tipo:'pax',imp:''});touch();render();
   const ip=document.getElementById('e-prog-'+nidv);if(ip){ip.closest('.exrow').scrollIntoView({block:'center'});ip.focus({preventScroll:true})}return}
  if(a==='delexc'){S.exc=S.exc.filter(e=>e.id!==+t.dataset.e)}
- if(['addtap','deltap','mvtap','addday','delday','addexc','delexc'].includes(a)){const sy=window.scrollY;touch();render();if(a==='mvtap')window.scrollTo(0,sy)}});
+ if(a==='mvexc'){const e=S.exc.find(x=>x.id===+t.dataset.e);if(!e)return;const L=excSib(e),k=L.indexOf(e),o=L[k+(+t.dataset.dir)];if(!o)return;const i1=S.exc.indexOf(e),i2=S.exc.indexOf(o);[S.exc[i1],S.exc[i2]]=[S.exc[i2],S.exc[i1]]}
+ if(['addtap','deltap','mvtap','addday','delday','addexc','delexc','mvexc'].includes(a)){const sy=window.scrollY;touch();render();if(a==='mvtap')window.scrollTo(0,sy);if(a==='mvexc'){const r=document.getElementById('ex-'+t.dataset.e);if(r)r.scrollIntoView({block:'center'});else window.scrollTo(0,sy)}}});
 document.addEventListener('input',ev=>{
  const t=ev.target;if(t.classList&&t.classList.contains('fit'))fitInput(t);if(t.classList&&t.classList.contains('grow'))growTA(t);
  if(t.id==='tripName'||t.id==='tripYr'){const a=document.getElementById('tripName').value.trim(),b=document.getElementById('tripYr').value.trim();TRIPS[CUR].name=(a+(b?' '+b:'')).trim();touch();const o=document.querySelector(`#tripSel option[value="${CSS.escape(CUR)}"]`);if(o)o.textContent=tripFull()||'Senza nome';return}
@@ -5400,7 +5412,7 @@ document.addEventListener('input',ev=>{
  if(f==='tx')txOf(S.days[dayIdx(+t.dataset.d)])[+k][t.dataset.x]=t.value;
  if(f==='grp'){const g=gById(t.dataset.g);if(g)g[t.dataset.x]=t.value}
  if(f==='fl'){const x=txOf(S.days[dayIdx(+t.dataset.d)])[+k];x.voli=x.voli&&x.voli.length?x.voli:[emptyFl()];const v=+t.dataset.v;if(!x.voli[v])x.voli[v]=emptyFl();x.voli[v][t.dataset.x]=t.value}
- if(f==='h'){const v=k==='cur'?+t.value:t.value;const ids=t.dataset.g&&H_SHARED.has(k)?t.dataset.g.split(',').map(Number):[+t.dataset.d];
+ if(f==='h'){const v=k==='cur'||k==='mcur'?+t.value:t.value;const ids=t.dataset.g&&H_SHARED.has(k)?t.dataset.g.split(',').map(Number):[+t.dataset.d];
   ids.forEach(id=>{const x=S.days[dayIdx(id)];if(x)x.hotel[k]=v})}
  if(f==='hc')S.days[dayIdx(+t.dataset.d)].hotel[k]=t.checked;
  if(f==='hmp'){const h=S.days[dayIdx(+t.dataset.d)].hotel;h.mp=h.mp||{};h.mp[k]=h.mp[k]||{imp:'',tlf:false};h.mp[k][t.dataset.x]=t.dataset.x==='tlf'?t.value==='1':t.value;
